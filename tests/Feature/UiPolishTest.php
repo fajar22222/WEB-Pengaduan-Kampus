@@ -28,6 +28,22 @@ class UiPolishTest extends TestCase
         $this->assertStringNotContainsString('&#9776;', $html);
     }
 
+    public function test_dasbor_memakai_shell_bergrup_dan_empat_kartu_statistik(): void
+    {
+        $admin = Pengguna::factory()->admin()->create();
+
+        $html = $this->actingAs($admin)->get('/dashboard')
+            ->assertOk()
+            ->getContent();
+
+        $this->assertStringContainsString('app-frame', $html);
+        $this->assertStringContainsString('workspace-label', $html);
+        $this->assertStringContainsString('Selamat datang', $html);
+        $this->assertSame(4, substr_count($html, 'class="stat stat--'));
+        $this->assertStringContainsString('Aduan Terbaru', $html);
+        $this->assertStringContainsString('Ringkasan Kategori', $html);
+    }
+
     public function test_halaman_login_menampilkan_akun_dosen(): void
     {
         $this->get('/login')->assertSee('citra@gmail.com');

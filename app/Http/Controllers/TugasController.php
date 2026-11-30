@@ -8,6 +8,7 @@ use App\Models\Pengaduan;
 use App\Services\PengaduanService;
 use DomainException;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class TugasController extends Controller
@@ -16,13 +17,23 @@ class TugasController extends Controller
     {
     }
 
-    public function index(): View
+    public function index(Request $request): View
     {
-        $tugas = Pengaduan::with(['lokasi', 'kategori', 'pelapor'])
+        $query = Pengaduan::with(['lokasi', 'kategori', 'pelapor'])
             ->where('id_petugas', auth()->user()->id_pengguna)
-            ->where('status', StatusPengaduan::Diproses->value)
-            ->latest('tanggal_diperbarui')
-            ->paginate(10);
+            ->where('status', StatusPengaduan::Diproses->value);
+
+        if ($request->filled('q')) {
+            $kata = trim($request->q);
+            $query->where(function ($sub) use ($kata) {
+                $sub->where('judul', 'like', "%{$kata}%")
+                    ->orWhere('deskripsi', 'like', "%{$kata}%");
+            });
+        }
+
+        $tugas = $query->latest('tanggal_diperbarui')
+            ->paginate(10)
+            ->withQueryString();
 
         return view('tugas.index', compact('tugas'));
     }

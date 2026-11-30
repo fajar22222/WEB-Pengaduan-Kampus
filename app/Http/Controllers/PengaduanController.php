@@ -9,6 +9,7 @@ use App\Models\Pengaduan;
 use App\Models\Pengguna;
 use App\Services\PengaduanService;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class PengaduanController extends Controller
@@ -17,12 +18,22 @@ class PengaduanController extends Controller
     {
     }
 
-    public function index(): View
+    public function index(Request $request): View
     {
-        $pengaduan = Pengaduan::with(['lokasi', 'kategori'])
-            ->where('id_pengguna', auth()->user()->id_pengguna)
-            ->latest('tanggal_dibuat')
-            ->paginate(10);
+        $query = Pengaduan::with(['lokasi', 'kategori'])
+            ->where('id_pengguna', auth()->user()->id_pengguna);
+
+        if ($request->filled('q')) {
+            $kata = trim($request->q);
+            $query->where(function ($sub) use ($kata) {
+                $sub->where('judul', 'like', "%{$kata}%")
+                    ->orWhere('deskripsi', 'like', "%{$kata}%");
+            });
+        }
+
+        $pengaduan = $query->latest('tanggal_dibuat')
+            ->paginate(10)
+            ->withQueryString();
 
         return view('pengaduan.index', compact('pengaduan'));
     }
