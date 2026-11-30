@@ -47,12 +47,15 @@ class UiPolishTest extends TestCase
         $this->assertStringContainsString('table-responsive', $html);
         $this->assertGreaterThanOrEqual(5, substr_count($html, 'col-nowrap'));
         $this->assertStringContainsString('sidebar-scroll', $html);
+        $this->assertStringContainsString('panel--fill', $html);
 
         $css = file_get_contents(public_path('css/app.css'));
 
         $this->assertStringContainsString('overflow-x: hidden;', $css);
         $this->assertStringContainsString('box-sizing: border-box;', $css);
         $this->assertStringContainsString('.sidebar-scroll {', $css);
+        $this->assertStringContainsString('max-width: none;', $css);
+        $this->assertStringContainsString('.panel--fill {', $css);
     }
 
     public function test_halaman_login_menampilkan_akun_dosen(): void

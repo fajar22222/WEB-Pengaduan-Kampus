@@ -70,7 +70,7 @@
         @endforeach
     </div>
 
-    <section class="panel">
+    <section class="panel panel--fill">
         <div class="panel-head">
             <h2>Aduan Terbaru</h2>
             <a class="link-sm" href="{{ $daftar }}">Lihat Semua &rarr;</a>

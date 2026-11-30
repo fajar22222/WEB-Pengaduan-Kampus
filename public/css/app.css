@@ -1649,3 +1649,64 @@ body {
 .col-nowrap {
     white-space: nowrap;
 }
+
+/* ---------- Full viewport shell ---------- */
+
+html,
+body {
+    height: 100%;
+}
+
+.app-frame {
+    width: 100%;
+    max-width: none;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.shell {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.main {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    gap: 1.5rem;
+    padding: 28px 32px 24px;
+    min-width: 0;
+}
+
+.page-head,
+.stat-grid {
+    margin-bottom: 0;
+}
+
+.panel {
+    margin-top: 0;
+}
+
+.panel--fill {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.panel--fill:last-child {
+    margin-bottom: 0;
+}
