@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AuditController;
 use App\Http\Controllers\Admin\KategoriController;
 use App\Http\Controllers\Admin\LokasiController;
 use App\Http\Controllers\Admin\PenggunaController;
@@ -46,6 +47,8 @@ Route::middleware('auth')->group(function () {
             ->name('pengaduan.tolak');
         Route::post('/pengaduan/{pengaduan}/disposisi', [PengaduanAdminController::class, 'disposisi'])
             ->name('pengaduan.disposisi');
+
+        Route::get('/audit', [AuditController::class, 'index'])->name('audit.index');
 
         Route::resource('lokasi', LokasiController::class)->except('show');
         Route::resource('kategori', KategoriController::class)->except('show');
