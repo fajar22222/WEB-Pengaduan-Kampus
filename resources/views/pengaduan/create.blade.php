@@ -59,7 +59,7 @@
             </div>
 
             <div class="form-actions">
-                <button class="btn" type="submit">Kirim Pengaduan</button>
+                <button class="btn" style="background:#1E45FB;border-color:#1E45FB;color:#fff" type="submit">Kirim Pengaduan</button>
                 <a class="btn btn--ghost" href="{{ route('pengaduan.index') }}">Batal</a>
             </div>
         </form>

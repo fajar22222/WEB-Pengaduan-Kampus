@@ -9,7 +9,7 @@
             <p class="sub">Daftar pengaduan yang Anda kirim beserta status terkininya.</p>
         </div>
         <div class="actions">
-            <a class="btn" href="{{ route('pengaduan.create') }}">Buat Pengaduan</a>
+            <a class="btn" style="background:#1E45FB;border-color:#1E45FB;color:#fff" href="{{ route('pengaduan.create') }}">Buat Pengaduan</a>
         </div>
     </div>
 

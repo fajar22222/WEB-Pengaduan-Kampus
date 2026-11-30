@@ -6,7 +6,7 @@
     @if ($pengaduan->status === StatusPengaduan::Menunggu)
         <form method="POST" action="{{ route('admin.pengaduan.verifikasi', $pengaduan) }}">
             @csrf
-            <button class="btn btn--block" type="submit">Verifikasi Pengaduan</button>
+            <button class="btn btn--block" style="background:#1E45FB;border-color:#1E45FB;color:#fff" type="submit">Verifikasi Pengaduan</button>
         </form>
 
         <form method="POST" action="{{ route('admin.pengaduan.tolak', $pengaduan) }}" class="form-grid"
@@ -34,7 +34,7 @@
                 </select>
                 <div class="hint">Status akan berubah menjadi Diproses setelah disposisi.</div>
             </div>
-            <button class="btn" type="submit">Disposisikan</button>
+            <button class="btn" style="background:#1E45FB;border-color:#1E45FB;color:#fff" type="submit">Disposisikan</button>
         </form>
     @elseif ($pengaduan->status === StatusPengaduan::Diproses)
         <p class="sub">Pengaduan sedang ditangani oleh {{ $pengaduan->petugas?->nama ?? 'petugas' }}.</p>
@@ -75,7 +75,7 @@
                     <textarea id="catatan_ubah" name="catatan" class="input" maxlength="2000"
                               placeholder="Opsional: keterangan perubahan status">{{ old('catatan') }}</textarea>
                 </div>
-                <button class="btn" type="submit">Simpan Status</button>
+                <button class="btn" style="background:#1E45FB;border-color:#1E45FB;color:#fff" type="submit">Simpan Status</button>
             </form>
         </details>
     @endif
@@ -90,7 +90,7 @@
                               placeholder="Contoh: Komponen sudah diganti dan diuji.">{{ old('catatan') }}</textarea>
                     <div class="hint">Opsional, akan tampil di linimasa pengaduan.</div>
                 </div>
-                <button class="btn" type="submit">Tandai Selesai</button>
+                <button class="btn" style="background:#1E45FB;border-color:#1E45FB;color:#fff" type="submit">Tandai Selesai</button>
             </form>
         @endif
     @else

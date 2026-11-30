@@ -27,7 +27,7 @@
             </div>
 
             <div class="form-actions">
-                <button class="btn" type="submit">Simpan</button>
+                <button class="btn" style="background:#1E45FB;border-color:#1E45FB;color:#fff" type="submit">Simpan</button>
                 <a class="btn btn--ghost" href="{{ route('admin.kategori.index') }}">Batal</a>
             </div>
         </form>

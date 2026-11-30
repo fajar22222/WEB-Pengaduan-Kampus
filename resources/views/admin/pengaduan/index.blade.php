@@ -109,7 +109,7 @@
                                             @endforeach
                                         </select>
                                         <input name="catatan" class="input" style="padding:6px 8px;font-size:12px" maxlength="2000" placeholder="Catatan (opsional)" aria-label="Catatan">
-                                        <button class="btn btn--sm" type="submit">Simpan</button>
+                                        <button class="btn btn--sm" style="background:#1E45FB;border-color:#1E45FB;color:#fff" type="submit">Simpan</button>
                                     </form>
                                 </details>
                             @endif
