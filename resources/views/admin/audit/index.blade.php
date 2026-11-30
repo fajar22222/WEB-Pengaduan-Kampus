@@ -24,7 +24,7 @@
         </div>
 
         <div class="actions">
-            <button class="btn" type="submit">Terapkan</button>
+            <button class="btn" style="background:#1E45FB;border-color:#1E45FB;color:#fff" type="submit">Terapkan</button>
             <a class="btn btn--ghost" href="{{ route('admin.audit.index') }}">Reset</a>
         </div>
     </form>
