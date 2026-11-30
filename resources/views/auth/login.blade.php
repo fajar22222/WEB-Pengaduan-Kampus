@@ -36,7 +36,6 @@
                 <a href="{{ url('/') }}" class="login-icon-btn" aria-label="Kembali ke beranda">
                     <x-icon name="arrow-left" />
                 </a>
-                <a href="{{ route('register') }}" class="login-pill-btn">Buat akun</a>
             </div>
 
             <div class="login-form-wrap">
@@ -70,13 +69,7 @@
                     </div>
 
                     <div class="login-field">
-                        <div class="login-label-row">
-                            <label class="login-label" for="password">Kata Sandi</label>
-                            <button type="button" class="login-link" data-auth-note-target="#login-note-lupa"
-                                    aria-expanded="false" aria-controls="login-note-lupa">
-                                Lupa kata sandi?
-                            </button>
-                        </div>
+                        <label class="login-label" for="password">Kata Sandi</label>
                         <div class="login-input login-input--password">
                             <x-icon name="lock" class="login-input-icon" />
                             <input id="password" type="password" name="password" class="login-control"
@@ -91,6 +84,13 @@
                         @error('password')
                             <p id="password-error" class="login-error" role="alert">{{ $message }}</p>
                         @enderror
+
+                        <div class="login-forgot">
+                            <button type="button" class="login-link" data-auth-note-target="#login-note-lupa"
+                                    aria-expanded="false" aria-controls="login-note-lupa">
+                                Lupa kata sandi?
+                            </button>
+                        </div>
 
                         <p id="login-note-lupa" class="login-note" hidden>
                             Reset kata sandi dilakukan oleh Admin Sarpras. Silakan hubungi pengelola SILAFKA.

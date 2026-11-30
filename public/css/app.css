@@ -1191,6 +1191,12 @@ textarea.input {
     line-height: 1.4;
 }
 
+.login-forgot {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 8px;
+}
+
 .login-link {
     padding: 0;
     border: 0;
