@@ -107,7 +107,11 @@
         <div>
             <div class="card">
                 <h2>Aksi</h2>
-                <p class="sub">Tidak ada aksi yang tersedia untuk peran atau status ini.</p>
+                @if (Route::has('admin.pengaduan.verifikasi'))
+                    @include('admin.pengaduan._aksi', ['pengaduan' => $pengaduan])
+                @else
+                    <p class="sub">Tidak ada aksi yang tersedia untuk peran atau status ini.</p>
+                @endif
             </div>
         </div>
     </div>

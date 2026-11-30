@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\KategoriController;
 use App\Http\Controllers\Admin\LokasiController;
 use App\Http\Controllers\Admin\PenggunaController;
+use App\Http\Controllers\Admin\PengaduanAdminController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PengaduanController;
 use Illuminate\Support\Facades\Route;
@@ -29,6 +30,12 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
         Route::get('/', fn () => 'admin')->name('home');
+
+        Route::get('/pengaduan', [PengaduanAdminController::class, 'index'])->name('pengaduan.index');
+        Route::post('/pengaduan/{pengaduan}/verifikasi', [PengaduanAdminController::class, 'verifikasi'])
+            ->name('pengaduan.verifikasi');
+        Route::post('/pengaduan/{pengaduan}/tolak', [PengaduanAdminController::class, 'tolak'])
+            ->name('pengaduan.tolak');
 
         Route::resource('lokasi', LokasiController::class)->except('show');
         Route::resource('kategori', KategoriController::class)->except('show');
