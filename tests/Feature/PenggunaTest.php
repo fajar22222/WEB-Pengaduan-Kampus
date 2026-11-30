@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Pengaduan;
 use App\Models\Pengguna;
+use App\Models\RiwayatPengaduan;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
@@ -40,6 +41,37 @@ class PenggunaTest extends TestCase
             ->assertSessionHas('error');
 
         $this->assertDatabaseHas('pengguna', ['id_pengguna' => $pelapor->id_pengguna]);
+    }
+
+    public function test_akun_yang_hanya_menjadi_aktor_riwayat_tidak_bisa_dihapus(): void
+    {
+        $admin = Pengguna::factory()->admin()->create();
+        $actor = Pengguna::factory()->petugas()->create();
+        $pengaduan = Pengaduan::factory()->create();
+        RiwayatPengaduan::factory()->create([
+            'id_pengaduan' => $pengaduan->id_pengaduan,
+            'id_pengguna' => $actor->id_pengguna,
+        ]);
+
+        $this->actingAs($admin)->delete("/admin/pengguna/{$actor->id_pengguna}")
+            ->assertSessionHas('error');
+
+        $this->assertDatabaseHas('pengguna', ['id_pengguna' => $actor->id_pengguna]);
+    }
+
+    public function test_admin_tidak_bisa_mengubah_perannya_sendiri(): void
+    {
+        $admin = Pengguna::factory()->admin()->create();
+
+        $this->actingAs($admin)->put("/admin/pengguna/{$admin->id_pengguna}", [
+            'nama' => $admin->nama,
+            'email' => $admin->email,
+            'nomor_induk' => null,
+            'peran' => 'mahasiswa',
+            'password' => '',
+        ])->assertSessionHas('error');
+
+        $this->assertSame(\App\Enums\Peran::Admin, $admin->fresh()->peran);
     }
 
     public function test_update_tanpa_kata_sandi_tidak_mengubah_kata_sandi(): void

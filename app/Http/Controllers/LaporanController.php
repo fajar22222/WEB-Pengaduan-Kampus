@@ -9,6 +9,7 @@ use App\Services\LaporanService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use PhpOffice\PhpSpreadsheet\Cell\DataType;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
@@ -74,17 +75,24 @@ class LaporanController extends Controller
 
         $baris = 2;
         foreach ($pengaduan as $item) {
-            $sheet->fromArray([
-                $baris - 1,
-                $item->nomor_tiket,
-                $item->judul,
-                $item->pelapor?->nama ?? '',
-                $item->lokasi?->label() ?? '',
-                $item->kategori?->nama_kategori ?? '',
-                $item->status->label(),
-                $item->tanggal_dibuat?->format('d/m/Y H:i') ?? '',
-                $item->catatan_admin ?? '',
-            ], null, "A{$baris}");
+            $sheet->setCellValue("A{$baris}", $baris - 1);
+
+            $kolomTeks = [
+                'B' => $item->nomor_tiket,
+                'C' => $item->judul,
+                'D' => $item->pelapor?->nama ?? '',
+                'E' => $item->lokasi?->label() ?? '',
+                'F' => $item->kategori?->nama_kategori ?? '',
+                'G' => $item->status->label(),
+                'H' => $item->tanggal_dibuat?->format('d/m/Y H:i') ?? '',
+                'I' => $item->catatan_admin ?? '',
+            ];
+
+            foreach ($kolomTeks as $kolom => $nilai) {
+                $sheet->getCell("{$kolom}{$baris}")
+                    ->setValueExplicit((string) $nilai, DataType::TYPE_STRING);
+            }
+
             $baris++;
         }
 

@@ -28,7 +28,7 @@ class LaporanService
             $query->whereDate('tanggal_dibuat', '<=', $sampai);
         }
 
-        if (! empty($filter['status']) && in_array($filter['status'], StatusPengaduan::peta(), true)) {
+        if (! empty($filter['status'])) {
             $query->where('status', $filter['status']);
         }
 

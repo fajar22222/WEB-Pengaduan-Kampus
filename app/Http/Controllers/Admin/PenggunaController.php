@@ -40,6 +40,11 @@ class PenggunaController extends Controller
 
     public function update(UpdatePenggunaRequest $request, Pengguna $pengguna): RedirectResponse
     {
+        if ($pengguna->id_pengguna === $request->user()->id_pengguna
+            && $request->input('peran') !== $pengguna->peran->value) {
+            return back()->with('error', 'Anda tidak dapat mengubah peran akun sendiri.');
+        }
+
         $data = $request->validated();
 
         if (blank($data['password'] ?? null)) {
