@@ -42,7 +42,7 @@ class UiPolishTest extends TestCase
         $css = file_get_contents(public_path('css/app.css'));
 
         $this->assertStringContainsString('backdrop-filter: blur', $css);
-        $this->assertStringContainsString('rgba(255, 255, 255, 0.86)', $css);
+        $this->assertStringContainsString('rgba(255, 255, 255, 0.78)', $css);
         $this->assertStringContainsString('.auth-headline {', $css);
     }
 
