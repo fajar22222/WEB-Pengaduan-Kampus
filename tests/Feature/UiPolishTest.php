@@ -33,6 +33,19 @@ class UiPolishTest extends TestCase
         $this->get('/login')->assertSee('citra@gmail.com');
     }
 
+    public function test_kartu_login_tidak_bersarang_dan_transparan(): void
+    {
+        $html = $this->get('/login')->assertOk()->getContent();
+
+        $this->assertSame(1, substr_count($html, 'class="auth-card'));
+
+        $css = file_get_contents(public_path('css/app.css'));
+
+        $this->assertStringContainsString('backdrop-filter: blur', $css);
+        $this->assertStringContainsString('rgba(255, 255, 255, 0.86)', $css);
+        $this->assertStringContainsString('.auth-headline {', $css);
+    }
+
     public function test_gambar_latar_kampus_tersedia(): void
     {
         $this->assertFileExists(public_path('images/kampus.jpg'));

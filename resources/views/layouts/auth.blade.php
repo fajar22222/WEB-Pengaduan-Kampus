@@ -8,9 +8,7 @@
 </head>
 <body>
 <div class="auth">
-    <div class="auth-card">
-        @yield('content')
-    </div>
+    @yield('content')
 </div>
 </body>
 </html>
