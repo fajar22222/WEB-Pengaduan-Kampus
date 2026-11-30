@@ -9,7 +9,7 @@
             <p class="sub">Jenis kerusakan yang dapat dipilih pelapor.</p>
         </div>
         <div class="actions">
-            <a class="btn" href="{{ route('admin.kategori.create') }}">Tambah Kategori</a>
+            <a class="btn" style="background:#1E45FB;border-color:#1E45FB;color:#fff" href="{{ route('admin.kategori.create') }}">Tambah Kategori</a>
         </div>
     </div>
 

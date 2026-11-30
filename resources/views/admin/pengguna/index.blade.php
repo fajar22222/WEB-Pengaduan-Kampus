@@ -9,7 +9,7 @@
             <p class="sub">Akun mahasiswa, dosen, petugas, dan admin sarpras.</p>
         </div>
         <div class="actions">
-            <a class="btn" href="{{ route('admin.pengguna.create') }}">Tambah Akun</a>
+            <a class="btn" style="background:#1E45FB;border-color:#1E45FB;color:#fff" href="{{ route('admin.pengguna.create') }}">Tambah Akun</a>
         </div>
     </div>
 

@@ -9,7 +9,7 @@
             <p class="sub">Gedung, lantai, dan ruangan yang dapat dipilih pelapor.</p>
         </div>
         <div class="actions">
-            <a class="btn" href="{{ route('admin.lokasi.create') }}">Tambah Lokasi</a>
+            <a class="btn" style="background:#1E45FB;border-color:#1E45FB;color:#fff" href="{{ route('admin.lokasi.create') }}">Tambah Lokasi</a>
         </div>
     </div>
 
