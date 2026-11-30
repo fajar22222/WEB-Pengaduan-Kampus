@@ -25,6 +25,8 @@ Route::middleware('auth')->group(function () {
         Route::post('/pengaduan', [PengaduanController::class, 'store'])->name('pengaduan.store');
     });
 
+    Route::get('/pengaduan/{pengaduan}', [PengaduanController::class, 'show'])->name('pengaduan.show');
+
     Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
         Route::get('/', fn () => 'admin')->name('home');
 

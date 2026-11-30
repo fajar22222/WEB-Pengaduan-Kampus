@@ -38,7 +38,16 @@ class PengaduanController extends Controller
     {
         $pengaduan = $this->service->buat($request->user(), $request->validated());
 
-        return redirect()->route('pengaduan.index')
+        return redirect()->route('pengaduan.show', $pengaduan)
             ->with('success', 'Pengaduan berhasil dikirim dengan nomor '.$pengaduan->nomor_tiket.'.');
+    }
+
+    public function show(Pengaduan $pengaduan): View
+    {
+        $this->authorize('view', $pengaduan);
+
+        $pengaduan->load(['pelapor', 'lokasi', 'kategori', 'petugas', 'riwayat.pengguna']);
+
+        return view('pengaduan.show', compact('pengaduan'));
     }
 }
