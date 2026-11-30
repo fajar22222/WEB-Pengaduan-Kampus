@@ -3,14 +3,14 @@
 @section('title', 'Masuk')
 
 @section('content')
-    <div class="auth-card auth-card--simple">
+    <div class="auth-card auth-card--shadcn">
         <div class="auth-icon" aria-hidden="true">
             <x-icon name="building" />
         </div>
 
         <div class="auth-brand">
-            <h1>Masuk dengan Email</h1>
-            <p>Laporkan kerusakan fasilitas dan pantau status aduan Anda.</p>
+            <h1>Masuk ke akun Anda</h1>
+            <p>Masukkan email dan kata sandi untuk melanjutkan ke sistem pengaduan fasilitas.</p>
         </div>
 
         <div class="alert alert--error" role="alert" aria-live="assertive" @if (! $errors->any()) hidden @endif>

@@ -42,7 +42,8 @@ class UiPolishTest extends TestCase
         $css = file_get_contents(public_path('css/app.css'));
 
         $this->assertStringContainsString('backdrop-filter: blur', $css);
-        $this->assertStringContainsString('rgba(255, 255, 255, 0.82)', $css);
+        $this->assertStringContainsString('rgba(255, 255, 255, 0.96)', $css);
+        $this->assertStringContainsString('#e4e4e7', $css);
     }
 
     public function test_gambar_latar_kampus_tersedia(): void
@@ -58,8 +59,9 @@ class UiPolishTest extends TestCase
     {
         $html = $this->get('/login')->assertOk()->getContent();
 
-        $this->assertStringContainsString('auth-card--simple', $html);
+        $this->assertStringContainsString('auth-card--shadcn', $html);
         $this->assertStringNotContainsString('auth-showcase', $html);
+        $this->assertStringNotContainsString('auth-card--simple', $html);
         $this->assertStringContainsString('data-password-toggle', $html);
         $this->assertStringContainsString('data-demo-email', $html);
         $this->assertStringContainsString('aria-label="Tampilkan kata sandi"', $html);
