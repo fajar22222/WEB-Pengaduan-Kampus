@@ -1303,59 +1303,6 @@ textarea.input {
     to { transform: rotate(360deg); }
 }
 
-.login-divider {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin: 24px 0 16px;
-    color: #94a3b8;
-    font-size: 11.5px;
-    white-space: nowrap;
-}
-
-.login-divider::before,
-.login-divider::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: #e2e8f0;
-}
-
-.login-demo-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 10px;
-}
-
-.login-demo-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    height: 42px;
-    padding: 0 10px;
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
-    background: #ffffff;
-    color: #475569;
-    font: inherit;
-    font-size: 11.5px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.15s ease;
-}
-
-.login-demo-btn:hover {
-    border-color: #cbd5e1;
-    background: #f8fafc;
-    color: #0f172a;
-}
-
-.login-demo-btn .icon {
-    width: 14px;
-    height: 14px;
-    flex-shrink: 0;
-}
 
 .login-switch {
     margin: 20px 0 0;
@@ -1487,10 +1434,6 @@ textarea.input {
 
     .login-head h2 {
         font-size: 28px;
-    }
-
-    .login-demo-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .login-grid-2 {

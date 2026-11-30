@@ -108,37 +108,6 @@
                     </button>
                 </form>
 
-                <div class="login-divider">
-                    <span>Atau masuk sebagai akun demo</span>
-                </div>
-
-                <div class="login-demo-grid">
-                    <button class="login-demo-btn" type="button" title="Admin"
-                            aria-label="Isi akun demo Admin"
-                            data-demo-email="admin@gmail.com" data-demo-password="dummy123">
-                        <x-icon name="shield-check" />
-                        <span>Admin</span>
-                    </button>
-                    <button class="login-demo-btn" type="button" title="Petugas"
-                            aria-label="Isi akun demo Petugas"
-                            data-demo-email="rizal@gmail.com" data-demo-password="dummy123">
-                        <x-icon name="wrench" />
-                        <span>Petugas</span>
-                    </button>
-                    <button class="login-demo-btn" type="button" title="Mahasiswa"
-                            aria-label="Isi akun demo Mahasiswa"
-                            data-demo-email="andi@gmail.com" data-demo-password="dummy123">
-                        <x-icon name="users" />
-                        <span>Mahasiswa</span>
-                    </button>
-                    <button class="login-demo-btn" type="button" title="Dosen"
-                            aria-label="Isi akun demo Dosen"
-                            data-demo-email="citra@gmail.com" data-demo-password="dummy123">
-                        <x-icon name="briefcase" />
-                        <span>Dosen</span>
-                    </button>
-                </div>
-
                 <p class="login-switch">
                     Belum punya akun?
                     <a class="login-link login-link--strong" href="{{ route('register') }}">Buat akun</a>

@@ -58,9 +58,13 @@ class UiPolishTest extends TestCase
         $this->assertStringContainsString('.panel--fill {', $css);
     }
 
-    public function test_halaman_login_menampilkan_akun_dosen(): void
+    public function test_halaman_login_tidak_menampilkan_akun_demo(): void
     {
-        $this->get('/login')->assertSee('citra@gmail.com');
+        $html = $this->get('/login')->assertOk()->getContent();
+
+        $this->assertStringNotContainsString('data-demo-email', $html);
+        $this->assertStringNotContainsString('login-demo-btn', $html);
+        $this->assertStringNotContainsString('Akun demo', $html);
     }
 
     public function test_halaman_login_memakai_split_photo_fmipa(): void
@@ -83,7 +87,8 @@ class UiPolishTest extends TestCase
         $this->assertStringContainsString('data-auth-submit', $html);
         $this->assertStringContainsString('login-submit-spinner', $html);
         $this->assertStringContainsString('data-password-toggle', $html);
-        $this->assertSame(4, substr_count($html, 'login-demo-btn'));
+        $this->assertStringNotContainsString('login-demo-btn', $html);
+        $this->assertStringNotContainsString('data-demo-email', $html);
         $this->assertStringContainsString('href="'.route('register').'"', $html);
         $this->assertStringContainsString('Buat akun', $html);
         $this->assertSame(1, substr_count($html, '<form'));
@@ -138,12 +143,11 @@ class UiPolishTest extends TestCase
         $this->assertStringContainsString("url('/images/kampus.jpg')", $css);
     }
 
-    public function test_halaman_login_memakai_toggle_kata_sandi_dan_akun_demo(): void
+    public function test_halaman_login_memakai_toggle_kata_sandi(): void
     {
         $html = $this->get('/login')->assertOk()->getContent();
 
         $this->assertStringContainsString('data-password-toggle', $html);
-        $this->assertStringContainsString('data-demo-email', $html);
         $this->assertStringContainsString('aria-label="Tampilkan kata sandi"', $html);
         $this->assertStringContainsString('role="alert"', $html);
         $this->assertStringNotContainsString('auth-card', $html);
