@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\KategoriController;
 use App\Http\Controllers\Admin\LokasiController;
+use App\Http\Controllers\Admin\PenggunaController;
 use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 
@@ -22,5 +23,6 @@ Route::middleware('auth')->group(function () {
 
         Route::resource('lokasi', LokasiController::class)->except('show');
         Route::resource('kategori', KategoriController::class)->except('show');
+        Route::resource('pengguna', PenggunaController::class)->except('show');
     });
 });
