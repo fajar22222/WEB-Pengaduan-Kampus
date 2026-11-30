@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\PengaduanAdminController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PengaduanController;
+use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\TugasController;
 use Illuminate\Support\Facades\Route;
 
@@ -49,6 +50,10 @@ Route::middleware('auth')->group(function () {
             ->name('pengaduan.disposisi');
 
         Route::get('/audit', [AuditController::class, 'index'])->name('audit.index');
+
+        Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
+        Route::get('/laporan/pdf', [LaporanController::class, 'pdf'])->name('laporan.pdf');
+        Route::get('/laporan/excel', [LaporanController::class, 'excel'])->name('laporan.excel');
 
         Route::resource('lokasi', LokasiController::class)->except('show');
         Route::resource('kategori', KategoriController::class)->except('show');
