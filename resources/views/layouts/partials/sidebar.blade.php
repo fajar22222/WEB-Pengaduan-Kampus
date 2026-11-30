@@ -50,7 +50,7 @@
         <span class="brand-mark"><img src="{{ asset('images/logo-silafka.jpeg') }}" alt=""></span>
         <span>
             <strong>Pengaduan Fasilitas</strong>
-            <span>SIFALKA</span>
+            <span>SILAFKA</span>
         </span>
     </div>
 

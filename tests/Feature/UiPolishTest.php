@@ -73,8 +73,9 @@ class UiPolishTest extends TestCase
         $this->assertStringContainsString('gedung-utama-fmipa.jpg', $html);
         $this->assertStringContainsString('Layanan Fasilitas', $html);
         $this->assertStringContainsString('Kampus', $html);
-        $this->assertStringContainsString('SiLafKa', $html);
-        $this->assertStringContainsString('# SiLafKa', $html);
+        $this->assertStringContainsString('SILAFKA', $html);
+        $this->assertStringNotContainsString('login-photo-tags', $html);
+        $this->assertStringNotContainsString('# SiLafKa', $html);
         $this->assertStringContainsString('Selamat Datang Kembali', $html);
         $this->assertStringContainsString('placeholder="admin@kampus.ac.id"', $html);
         $this->assertStringContainsString('Ingat saya', $html);

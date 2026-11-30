@@ -15,7 +15,7 @@ class RegistrasiTest extends TestCase
     {
         $html = $this->get(route('register'))->assertOk()->getContent();
 
-        $this->assertStringContainsString('Buat akun SiLafKa', $html);
+        $this->assertStringContainsString('Buat akun SILAFKA', $html);
         $this->assertStringContainsString('name="nama"', $html);
         $this->assertStringContainsString('name="email"', $html);
         $this->assertStringContainsString('name="nomor_induk"', $html);

@@ -13,7 +13,7 @@
                     <img src="{{ asset('images/logo-silafka.jpeg') }}" alt="">
                 </span>
                 <span class="login-brand-text login-brand-text--light">
-                    <strong>SiLafKa</strong>
+                    <strong>SILAFKA</strong>
                     <span>Sistem Informasi Layanan Fasilitas Kampus</span>
                 </span>
             </div>
@@ -25,14 +25,9 @@
                     <span>Kampus</span>
                 </h1>
                 <p class="login-photo-lead">
-                    Sistem Informasi Layanan Fasilitas Kampus (SiLafKa) untuk pelaporan, pemantauan,
+                    Sistem Informasi Layanan Fasilitas Kampus (SILAFKA) untuk pelaporan, pemantauan,
                     dan pengelolaan fasilitas secara cepat dan transparan.
                 </p>
-                <div class="login-photo-tags" aria-label="Tag SiLafKa">
-                    <span class="login-tag"># SiLafKa</span>
-                    <span class="login-tag"># Layanan Fasilitas</span>
-                    <span class="login-tag"># Kampus</span>
-                </div>
             </div>
         </section>
 
@@ -47,7 +42,7 @@
             <div class="login-form-wrap">
                 <header class="login-head">
                     <p class="login-kicker">Selamat Datang Kembali</p>
-                    <h2 id="login-title">Masuk ke SiLafKa</h2>
+                    <h2 id="login-title">Masuk ke SILAFKA</h2>
                     <p>Sistem Informasi Layanan Fasilitas Kampus — masuk untuk melanjutkan.</p>
                 </header>
 
@@ -98,7 +93,7 @@
                         @enderror
 
                         <p id="login-note-lupa" class="login-note" hidden>
-                            Reset kata sandi dilakukan oleh Admin Sarpras. Silakan hubungi pengelola SiLafKa.
+                            Reset kata sandi dilakukan oleh Admin Sarpras. Silakan hubungi pengelola SILAFKA.
                         </p>
                     </div>
 

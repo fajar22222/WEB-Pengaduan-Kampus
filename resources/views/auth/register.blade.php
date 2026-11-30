@@ -13,7 +13,7 @@
                     <img src="{{ asset('images/logo-silafka.jpeg') }}" alt="">
                 </span>
                 <span class="login-brand-text login-brand-text--light">
-                    <strong>SiLafKa</strong>
+                    <strong>SILAFKA</strong>
                     <span>Sistem Informasi Layanan Fasilitas Kampus</span>
                 </span>
             </div>
@@ -28,11 +28,6 @@
                     Buat akun pelapor untuk mengirim dan memantau pengaduan fasilitas kampus
                     secara cepat, terstruktur, dan transparan.
                 </p>
-                <div class="login-photo-tags" aria-label="Tag SiLafKa">
-                    <span class="login-tag"># SiLafKa</span>
-                    <span class="login-tag"># Layanan Fasilitas</span>
-                    <span class="login-tag"># Kampus</span>
-                </div>
             </div>
         </section>
 
@@ -47,7 +42,7 @@
             <div class="login-form-wrap">
                 <header class="login-head">
                     <p class="login-kicker">Mulai Bergabung</p>
-                    <h2 id="register-title">Buat akun SiLafKa</h2>
+                    <h2 id="register-title">Buat akun SILAFKA</h2>
                     <p>Lengkapi data berikut untuk mendaftar sebagai pelapor fasilitas kampus.</p>
                 </header>
 
