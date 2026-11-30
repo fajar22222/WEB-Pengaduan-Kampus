@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Pengaduan;
 use App\Models\Pengguna;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -31,6 +32,7 @@ class UiPolishTest extends TestCase
     public function test_dasbor_memakai_shell_bergrup_dan_empat_kartu_statistik(): void
     {
         $admin = Pengguna::factory()->admin()->create();
+        Pengaduan::factory()->create(['judul' => 'Aduan Untuk Tampilan']);
 
         $html = $this->actingAs($admin)->get('/dashboard')
             ->assertOk()
@@ -41,7 +43,16 @@ class UiPolishTest extends TestCase
         $this->assertStringContainsString('Selamat datang', $html);
         $this->assertSame(4, substr_count($html, 'class="stat stat--'));
         $this->assertStringContainsString('Aduan Terbaru', $html);
-        $this->assertStringContainsString('Ringkasan Kategori', $html);
+        $this->assertStringNotContainsString('Ringkasan Kategori', $html);
+        $this->assertStringContainsString('table-responsive', $html);
+        $this->assertGreaterThanOrEqual(5, substr_count($html, 'col-nowrap'));
+        $this->assertStringContainsString('sidebar-scroll', $html);
+
+        $css = file_get_contents(public_path('css/app.css'));
+
+        $this->assertStringContainsString('overflow-x: hidden;', $css);
+        $this->assertStringContainsString('box-sizing: border-box;', $css);
+        $this->assertStringContainsString('.sidebar-scroll {', $css);
     }
 
     public function test_halaman_login_menampilkan_akun_dosen(): void

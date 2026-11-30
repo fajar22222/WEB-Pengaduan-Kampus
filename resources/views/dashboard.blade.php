@@ -79,57 +79,35 @@
         @if ($terbaru->isEmpty())
             <x-empty-state pesan="Belum ada pengaduan yang dapat ditampilkan." />
         @else
-            <div class="table-wrap" style="border:0">
+            <div class="table-wrap table-responsive" style="border:0">
                 <table class="table">
                     <thead>
                     <tr>
-                        <th>No. Tiket</th>
+                        <th class="col-nowrap">No. Tiket</th>
                         <th>Judul</th>
-                        <th>Pelapor</th>
+                        <th class="col-nowrap">Pelapor</th>
                         <th>Lokasi</th>
-                        <th>Status</th>
-                        <th>Tanggal</th>
-                        <th>Aksi</th>
+                        <th class="col-nowrap">Status</th>
+                        <th class="col-nowrap">Tanggal</th>
+                        <th class="col-nowrap">Aksi</th>
                     </tr>
                     </thead>
                     <tbody>
                     @foreach ($terbaru as $item)
                         <tr>
-                            <td class="ticket">{{ $item->nomor_tiket }}</td>
+                            <td class="ticket col-nowrap">{{ $item->nomor_tiket }}</td>
                             <td>{{ $item->judul }}</td>
-                            <td>{{ $item->pelapor?->nama ?? '—' }}</td>
+                            <td class="col-nowrap">{{ $item->pelapor?->nama ?? '—' }}</td>
                             <td>{{ $item->lokasi?->label() ?? '—' }}</td>
-                            <td><x-status-badge :status="$item->status" /></td>
-                            <td class="nowrap">{{ $item->tanggal_dibuat?->format('d/m/Y') }}</td>
-                            <td class="nowrap">
+                            <td class="col-nowrap"><x-status-badge :status="$item->status" /></td>
+                            <td class="nowrap col-nowrap">{{ $item->tanggal_dibuat?->format('d/m/Y') }}</td>
+                            <td class="nowrap col-nowrap">
                                 <a class="btn btn--ghost btn--sm" href="{{ route('pengaduan.show', $item) }}">Lihat</a>
                             </td>
                         </tr>
                     @endforeach
                     </tbody>
                 </table>
-            </div>
-        @endif
-    </section>
-
-    <section class="panel">
-        <div class="panel-head">
-            <h2>Ringkasan Kategori</h2>
-            <span class="sub small">Lima kategori teratas</span>
-        </div>
-
-        @if (empty($ringkasan['per_kategori']))
-            <x-empty-state pesan="Belum ada aduan per kategori." />
-        @else
-            <div class="mini-grid">
-                @foreach ($ringkasan['per_kategori'] as $nama => $jumlah)
-                    <article class="mini-card">
-                        <div class="mini-thumb"><x-icon name="tag" /></div>
-                        <h3>{{ $nama }}</h3>
-                        <p>{{ $jumlah }} aduan tercatat</p>
-                        <span class="mini-badge">Aktif</span>
-                    </article>
-                @endforeach
             </div>
         @endif
     </section>

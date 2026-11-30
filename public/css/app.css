@@ -1594,3 +1594,58 @@ body {
         padding: 18px 16px 36px;
     }
 }
+
+/* ---------- Layout fit fixes ---------- */
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+.sidebar {
+    overflow: hidden;
+}
+
+.brand-row {
+    flex-shrink: 0;
+}
+
+.sidebar-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.sidebar-foot {
+    flex-shrink: 0;
+    padding: 14px 14px 18px;
+    line-height: 1.5;
+}
+
+.side-profile > span:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+}
+
+.side-profile small {
+    line-height: 1.4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+.col-nowrap {
+    white-space: nowrap;
+}
