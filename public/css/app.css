@@ -846,8 +846,49 @@ textarea.input {
 
 ::view-transition-group(auth-photo),
 ::view-transition-group(auth-form) {
-    animation-duration: 420ms;
-    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    animation-duration: 560ms;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+::view-transition-old(auth-photo),
+::view-transition-new(auth-photo),
+::view-transition-old(auth-form),
+::view-transition-new(auth-form) {
+    animation-duration: 560ms;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    mix-blend-mode: normal;
+}
+
+::view-transition-old(auth-form) {
+    animation-name: auth-fade-out;
+}
+
+::view-transition-new(auth-form) {
+    animation-name: auth-fade-in;
+}
+
+@keyframes auth-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes auth-fade-out {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
 }
 
 .login-split {
@@ -1575,6 +1616,12 @@ textarea.input {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+    }
+
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation-duration: 0.01ms !important;
     }
 }
 
