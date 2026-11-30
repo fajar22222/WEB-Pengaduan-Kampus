@@ -775,6 +775,16 @@ textarea.input {
     background: #ffffff;
 }
 
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-group(auth-photo),
+::view-transition-group(auth-form) {
+    animation-duration: 420ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .login-split {
     display: grid;
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
@@ -783,12 +793,25 @@ textarea.input {
     background: #ffffff;
 }
 
+.login-split--register {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+}
+
+.login-split--register .login-photo {
+    order: 2;
+}
+
+.login-split--register .login-form-panel {
+    order: 1;
+}
+
 /* Photo panel */
 .login-photo {
     position: relative;
     min-height: 320px;
     overflow: hidden;
     background: #0f172a;
+    view-transition-name: auth-photo;
 }
 
 .login-photo-img {
@@ -928,6 +951,7 @@ textarea.input {
     min-width: 0;
     padding: 28px 32px 40px;
     background: #ffffff;
+    view-transition-name: auth-form;
 }
 
 .login-form-topbar {
@@ -1416,8 +1440,14 @@ textarea.input {
 }
 
 @media (max-width: 1023px) {
-    .login-split {
+    .login-split,
+    .login-split--register {
         grid-template-columns: 1fr;
+    }
+
+    .login-split--register .login-photo,
+    .login-split--register .login-form-panel {
+        order: initial;
     }
 
     .login-photo {

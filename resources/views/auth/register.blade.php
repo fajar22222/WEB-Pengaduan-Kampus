@@ -3,7 +3,7 @@
 @section('title', 'Buat Akun')
 
 @section('content')
-    <div class="login-split">
+    <div class="login-split login-split--register">
         <section class="login-photo" aria-label="Gedung utama FMIPA">
             <img src="{{ asset('images/gedung-utama-fmipa.jpg') }}" alt="Gedung utama FMIPA" class="login-photo-img">
             <div class="login-photo-overlay"></div>
