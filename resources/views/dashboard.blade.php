@@ -5,10 +5,97 @@
 @section('content')
     <div class="page-head">
         <div>
-            <h1>Selamat datang, {{ auth()->user()->nama }}</h1>
-            <p class="sub">Ringkasan aktivitas pengaduan fasilitas kampus.</p>
+            <h1>Dasbor</h1>
+            <p class="sub">Ringkasan pengaduan sesuai hak akses peran Anda.</p>
+        </div>
+        <div class="actions">
+            @if (auth()->user()->adalahPelapor() && Route::has('pengaduan.create'))
+                <a class="btn" href="{{ route('pengaduan.create') }}">Buat Pengaduan</a>
+            @elseif (auth()->user()->adalahAdmin() && Route::has('admin.pengaduan.index'))
+                <a class="btn" href="{{ route('admin.pengaduan.index') }}">Lihat Aduan Masuk</a>
+            @elseif (Route::has('tugas.index'))
+                <a class="btn" href="{{ route('tugas.index') }}">Lihat Tugas</a>
+            @endif
         </div>
     </div>
 
-    <x-empty-state pesan="Dasbor statistik akan tampil di sini." />
+    <div class="stat-grid">
+        <x-stat-card label="Total Pengaduan" :nilai="$ringkasan['total']" />
+        @foreach (\App\Enums\StatusPengaduan::cases() as $status)
+            <x-stat-card :label="$status->label()" :nilai="$ringkasan['per_status'][$status->value]" />
+        @endforeach
+    </div>
+
+    <div class="split">
+        <div class="card">
+            <h2>Pengaduan Terbaru</h2>
+
+            @if ($terbaru->isEmpty())
+                <x-empty-state pesan="Belum ada pengaduan yang dapat ditampilkan." />
+            @else
+                <div class="table-wrap">
+                    <table class="table">
+                        <thead>
+                        <tr>
+                            <th>No. Tiket</th>
+                            <th>Judul</th>
+                            <th>Status</th>
+                            <th>Tanggal</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @foreach ($terbaru as $item)
+                            <tr>
+                                <td class="ticket">
+                                    <a href="{{ route('pengaduan.show', $item) }}">{{ $item->nomor_tiket }}</a>
+                                </td>
+                                <td>{{ $item->judul }}</td>
+                                <td><x-status-badge :status="$item->status" /></td>
+                                <td class="nowrap">{{ $item->tanggal_dibuat?->format('d/m/Y H:i') }}</td>
+                            </tr>
+                        @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            @endif
+        </div>
+
+        <div class="card">
+            <h2>Distribusi Status</h2>
+            @php
+                $maks = max(1, max(array_values($ringkasan['per_status'])));
+            @endphp
+            <div class="bar-chart">
+                @foreach (\App\Enums\StatusPengaduan::cases() as $status)
+                    @php
+                        $nilai = $ringkasan['per_status'][$status->value];
+                        $persen = (int) round(($nilai / $maks) * 100);
+                    @endphp
+                    <div class="bar-row">
+                        <span>{{ $status->label() }}</span>
+                        <span class="bar-track"><span class="bar-fill" style="width: {{ $persen }}%"></span></span>
+                        <span>{{ $nilai }}</span>
+                    </div>
+                @endforeach
+            </div>
+
+            @if (! empty($ringkasan['per_kategori']))
+                <h2 style="margin-top:22px">Kategori Teratas</h2>
+                <div class="bar-chart">
+                    @php
+                        $maksKategori = max(1, max(array_values($ringkasan['per_kategori'])));
+                    @endphp
+                    @foreach ($ringkasan['per_kategori'] as $nama => $jumlah)
+                        <div class="bar-row">
+                            <span>{{ $nama }}</span>
+                            <span class="bar-track">
+                                <span class="bar-fill" style="width: {{ (int) round(($jumlah / $maksKategori) * 100) }}%"></span>
+                            </span>
+                            <span>{{ $jumlah }}</span>
+                        </div>
+                    @endforeach
+                </div>
+            @endif
+        </div>
+    </div>
 @endsection
