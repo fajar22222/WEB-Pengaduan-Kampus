@@ -5,7 +5,7 @@
 
     if ($u->adalahAdmin()) {
         $items = [
-            ['route' => 'dashboard', 'label' => 'Dasbor', 'active' => 'dashboard', 'ikon' => 'home'],
+            ['route' => 'dashboard', 'label' => 'Dashboard', 'active' => 'dashboard', 'ikon' => 'home'],
             ['route' => 'admin.pengaduan.index', 'label' => 'Aduan Masuk', 'active' => 'admin.pengaduan.*', 'ikon' => 'clipboard', 'badge' => true],
             ['route' => 'admin.lokasi.index', 'label' => 'Master Lokasi', 'active' => 'admin.lokasi.*', 'ikon' => 'building'],
             ['route' => 'admin.kategori.index', 'label' => 'Master Kategori', 'active' => 'admin.kategori.*', 'ikon' => 'tag'],
@@ -16,7 +16,7 @@
         $jumlah = Pengaduan::where('status', 'Menunggu')->count();
     } elseif ($u->adalahPetugas()) {
         $items = [
-            ['route' => 'dashboard', 'label' => 'Dasbor', 'active' => 'dashboard', 'ikon' => 'home'],
+            ['route' => 'dashboard', 'label' => 'Dashboard', 'active' => 'dashboard', 'ikon' => 'home'],
             ['route' => 'tugas.index', 'label' => 'Tugas Saya', 'active' => 'tugas.*', 'ikon' => 'briefcase', 'badge' => true],
         ];
         $jumlah = Pengaduan::where('id_petugas', $u->id_pengguna)
@@ -24,7 +24,7 @@
             ->count();
     } else {
         $items = [
-            ['route' => 'dashboard', 'label' => 'Dasbor', 'active' => 'dashboard', 'ikon' => 'home'],
+            ['route' => 'dashboard', 'label' => 'Dashboard', 'active' => 'dashboard', 'ikon' => 'home'],
             ['route' => 'pengaduan.index', 'label' => 'Aduan Saya', 'active' => 'pengaduan.index', 'ikon' => 'document', 'badge' => true],
             ['route' => 'pengaduan.create', 'label' => 'Buat Aduan', 'active' => 'pengaduan.create', 'ikon' => 'plus'],
         ];
@@ -47,10 +47,10 @@
 
 <aside class="sidebar" id="sidebar">
     <div class="brand-row">
-        <span class="brand-mark"><x-icon name="building" /></span>
+        <span class="brand-mark"><img src="{{ asset('images/logo-silafka.jpeg') }}" alt=""></span>
         <span>
             <strong>Pengaduan Fasilitas</strong>
-            <span>Sarpras Kampus</span>
+            <span>SIFALKA</span>
         </span>
     </div>
 

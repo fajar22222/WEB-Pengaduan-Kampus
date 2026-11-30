@@ -13,7 +13,7 @@
 
         <div class="login-brand">
             <span class="login-brand-mark" aria-hidden="true">
-                <x-icon name="building" />
+                <img src="{{ asset('images/logo-silafka.jpeg') }}" alt="">
             </span>
             <span class="login-brand-text">
                 <strong>SiLafKa</strong>
