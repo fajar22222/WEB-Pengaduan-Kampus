@@ -9,14 +9,13 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('pengguna', function (Blueprint $table) {
-            $table->bigIncrements('id_pengguna');
-            $table->string('nama', 120);
-            $table->string('email', 150)->unique();
-            $table->string('password', 255);
-            $table->string('nomor_induk', 30)->nullable()->unique();
-            $table->string('peran', 20)->default('mahasiswa');
-            $table->dateTime('tanggal_dibuat')->nullable();
-            $table->index('peran');
+            $table->increments('id_pengguna');
+            $table->string('nama');
+            $table->string('email')->unique();
+            $table->string('password');
+            $table->string('nomor_induk')->nullable()->unique();
+            $table->enum('peran', ['mahasiswa', 'petugas', 'dosen', 'admin'])->default('mahasiswa');
+            $table->dateTime('tanggal_dibuat')->useCurrent();
         });
     }
 

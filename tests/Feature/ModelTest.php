@@ -16,7 +16,7 @@ class ModelTest extends TestCase
     public function test_peran_dan_status_di_cast_ke_enum(): void
     {
         $u = Pengguna::factory()->create(['peran' => 'admin']);
-        $p = Pengaduan::factory()->create(['status' => 'menunggu']);
+        $p = Pengaduan::factory()->create(['status' => 'Menunggu']);
 
         $this->assertSame(Peran::Admin, $u->peran);
         $this->assertSame(StatusPengaduan::Menunggu, $p->status);

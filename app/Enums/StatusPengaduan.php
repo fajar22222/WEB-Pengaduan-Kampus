@@ -4,26 +4,20 @@ namespace App\Enums;
 
 enum StatusPengaduan: string
 {
-    case Menunggu = 'menunggu';
-    case Diverifikasi = 'diverifikasi';
-    case Ditolak = 'ditolak';
-    case Diproses = 'diproses';
-    case Selesai = 'selesai';
+    case Menunggu = 'Menunggu';
+    case Diverifikasi = 'Diverifikasi';
+    case Ditolak = 'Ditolak';
+    case Diproses = 'Diproses';
+    case Selesai = 'Selesai';
 
     public function label(): string
     {
-        return match ($this) {
-            self::Menunggu => 'Menunggu',
-            self::Diverifikasi => 'Diverifikasi',
-            self::Ditolak => 'Ditolak',
-            self::Diproses => 'Diproses',
-            self::Selesai => 'Selesai',
-        };
+        return $this->value;
     }
 
     public function kelasBadge(): string
     {
-        return $this->value;
+        return strtolower($this->value);
     }
 
     public function final(): bool

@@ -9,10 +9,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('kategori_kerusakan', function (Blueprint $table) {
-            $table->bigIncrements('id_kategori');
-            $table->string('nama_kategori', 100)->unique();
+            $table->increments('id_kategori');
+            $table->string('nama_kategori')->unique();
             $table->text('deskripsi')->nullable();
-            $table->dateTime('tanggal_dibuat')->nullable();
         });
     }
 

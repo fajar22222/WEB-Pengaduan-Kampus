@@ -9,12 +9,11 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('lokasi', function (Blueprint $table) {
-            $table->bigIncrements('id_lokasi');
-            $table->string('nama_gedung', 100);
-            $table->string('lantai_gedung', 20);
-            $table->string('nama_ruangan', 100);
+            $table->increments('id_lokasi');
+            $table->string('nama_gedung');
+            $table->string('lantai_gedung')->nullable();
+            $table->string('nama_ruangan')->nullable();
             $table->text('deskripsi')->nullable();
-            $table->dateTime('tanggal_dibuat')->nullable();
         });
     }
 

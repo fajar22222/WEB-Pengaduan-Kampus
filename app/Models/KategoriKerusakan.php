@@ -14,21 +14,12 @@ class KategoriKerusakan extends Model
 
     protected $primaryKey = 'id_kategori';
 
-    public const CREATED_AT = 'tanggal_dibuat';
-
-    public const UPDATED_AT = null;
+    public $timestamps = false;
 
     protected $fillable = [
         'nama_kategori',
         'deskripsi',
     ];
-
-    protected function casts(): array
-    {
-        return [
-            'tanggal_dibuat' => 'datetime',
-        ];
-    }
 
     public function pengaduan(): HasMany
     {

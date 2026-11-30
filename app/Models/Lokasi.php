@@ -14,9 +14,7 @@ class Lokasi extends Model
 
     protected $primaryKey = 'id_lokasi';
 
-    public const CREATED_AT = 'tanggal_dibuat';
-
-    public const UPDATED_AT = null;
+    public $timestamps = false;
 
     protected $fillable = [
         'nama_gedung',
@@ -24,13 +22,6 @@ class Lokasi extends Model
         'nama_ruangan',
         'deskripsi',
     ];
-
-    protected function casts(): array
-    {
-        return [
-            'tanggal_dibuat' => 'datetime',
-        ];
-    }
 
     public function pengaduan(): HasMany
     {
