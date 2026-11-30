@@ -17,6 +17,8 @@ Route::get('/', fn () => redirect()->route('dashboard'));
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'create'])->name('login');
     Route::post('/login', [AuthController::class, 'store']);
+    Route::get('/register', [AuthController::class, 'createRegister'])->name('register');
+    Route::post('/register', [AuthController::class, 'storeRegister'])->name('register.store');
 });
 
 Route::middleware('auth')->group(function () {

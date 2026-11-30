@@ -98,6 +98,9 @@
         @case('arrow-left')
             <path d="M15 5l-7 7 7 7" />
             @break
+        @case('log-in')
+            <path d="M14 4h5v16h-5M10 8l4 4-4 4M14 12H3" />
+            @break
         @default
             <circle cx="12" cy="12" r="9" />
             <path d="M12 8v4M12 16h.01" />

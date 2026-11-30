@@ -63,36 +63,39 @@ class UiPolishTest extends TestCase
         $this->get('/login')->assertSee('citra@gmail.com');
     }
 
-    public function test_halaman_login_memakai_layout_split_screen_shadcn(): void
+    public function test_halaman_login_memakai_kartu_tunggal_dengan_palet_slate(): void
     {
         $html = $this->get('/login')->assertOk()->getContent();
 
-        $this->assertStringContainsString('login-split', $html);
+        $this->assertStringContainsString('login-page', $html);
+        $this->assertStringContainsString('login-sky', $html);
+        $this->assertStringContainsString('login-ambient', $html);
         $this->assertStringContainsString('login-brand', $html);
-        $this->assertStringContainsString('login-panel', $html);
-        $this->assertStringContainsString('login-grid-pattern', $html);
-        $this->assertStringContainsString('login-mobile-brand', $html);
+        $this->assertStringContainsString('login-card', $html);
+        $this->assertStringContainsString('login-card-icon', $html);
+        $this->assertStringContainsString('Masuk dengan email', $html);
         $this->assertStringContainsString('SiLafKa', $html);
-        $this->assertStringContainsString('Sistem Informasi Layanan Fasilitas Kampus', $html);
-        $this->assertStringContainsString('Masuk ke SiLafKa', $html);
-        $this->assertStringContainsString('Masukkan email dan kata sandi untuk mengakses dasbor', $html);
-        $this->assertStringContainsString('Platform terpadu untuk pelaporan', $html);
         $this->assertStringContainsString('placeholder="admin@kampus.ac.id"', $html);
         $this->assertStringContainsString('Ingat sesi saya', $html);
         $this->assertStringContainsString('Lupa kata sandi?', $html);
-        $this->assertStringContainsString('Hubungi pengelola SiLafKa', $html);
+        $this->assertStringContainsString('Atau masuk sebagai akun demo', $html);
         $this->assertStringContainsString('data-auth-submit', $html);
         $this->assertStringContainsString('login-submit-spinner', $html);
-        $this->assertStringNotContainsString('auth-card', $html);
+        $this->assertSame(4, substr_count($html, 'login-demo-btn'));
+        $this->assertStringNotContainsString('login-split', $html);
+        $this->assertStringNotContainsString('login-clouds', $html);
+        $this->assertStringContainsString('href="'.route('register').'"', $html);
+        $this->assertStringContainsString('Buat akun', $html);
         $this->assertSame(1, substr_count($html, '<form'));
 
         $css = file_get_contents(public_path('css/app.css'));
 
-        $this->assertStringContainsString('.login-brand {', $css);
-        $this->assertStringContainsString('.login-grid-pattern {', $css);
-        $this->assertStringContainsString('grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);', $css);
-        $this->assertStringContainsString('#0f172a', $css);
+        $this->assertStringContainsString('.login-card {', $css);
+        $this->assertStringContainsString('.login-ambient {', $css);
+        $this->assertStringContainsString('#f8fafc', $css);
         $this->assertStringContainsString('#e2e8f0', $css);
+        $this->assertStringContainsString('#94a3b8', $css);
+        $this->assertStringContainsString('#1e293b', $css);
         $this->assertStringContainsString('.login-submit-spinner {', $css);
         $this->assertStringContainsString('.login-submit.is-loading .login-submit-spinner {', $css);
     }
