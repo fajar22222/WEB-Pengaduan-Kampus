@@ -19,8 +19,6 @@ class Pengguna extends Authenticatable
 
     public const UPDATED_AT = null;
 
-    protected $rememberTokenName = null;
-
     protected $fillable = [
         'nama',
         'email',

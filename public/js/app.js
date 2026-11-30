@@ -28,6 +28,41 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
+    document.querySelectorAll('[data-auth-note-target]').forEach(function (button) {
+        button.addEventListener('click', function () {
+            var catatan = document.querySelector(button.getAttribute('data-auth-note-target'));
+
+            if (!catatan) {
+                return;
+            }
+
+            var buka = catatan.hasAttribute('hidden');
+
+            catatan.hidden = !buka;
+            button.setAttribute('aria-expanded', buka ? 'true' : 'false');
+        });
+    });
+
+    var formLogin = document.querySelector('[data-login-form]');
+
+    if (formLogin) {
+        formLogin.addEventListener('submit', function () {
+            var tombol = formLogin.querySelector('[data-auth-submit]');
+            var label = formLogin.querySelector('[data-submit-label]');
+
+            if (!tombol) {
+                return;
+            }
+
+            tombol.disabled = true;
+            tombol.classList.add('is-loading');
+
+            if (label) {
+                label.textContent = 'Memproses...';
+            }
+        });
+    }
+
     document.querySelectorAll('[data-confirm]').forEach(function (form) {
         form.addEventListener('submit', function (event) {
             if (!window.confirm(form.getAttribute('data-confirm'))) {

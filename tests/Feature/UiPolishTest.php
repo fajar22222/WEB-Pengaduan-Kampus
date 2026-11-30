@@ -63,17 +63,69 @@ class UiPolishTest extends TestCase
         $this->get('/login')->assertSee('citra@gmail.com');
     }
 
-    public function test_kartu_login_tidak_bersarang_dan_transparan(): void
+    public function test_halaman_login_memakai_layout_split_screen_shadcn(): void
     {
         $html = $this->get('/login')->assertOk()->getContent();
 
-        $this->assertSame(1, substr_count($html, 'class="auth-card'));
+        $this->assertStringContainsString('login-split', $html);
+        $this->assertStringContainsString('login-brand', $html);
+        $this->assertStringContainsString('login-panel', $html);
+        $this->assertStringContainsString('login-grid-pattern', $html);
+        $this->assertStringContainsString('login-mobile-brand', $html);
+        $this->assertStringContainsString('SiLafKa', $html);
+        $this->assertStringContainsString('Sistem Informasi Layanan Fasilitas Kampus', $html);
+        $this->assertStringContainsString('Masuk ke SiLafKa', $html);
+        $this->assertStringContainsString('Masukkan email dan kata sandi untuk mengakses dasbor', $html);
+        $this->assertStringContainsString('Platform terpadu untuk pelaporan', $html);
+        $this->assertStringContainsString('placeholder="admin@kampus.ac.id"', $html);
+        $this->assertStringContainsString('Ingat sesi saya', $html);
+        $this->assertStringContainsString('Lupa kata sandi?', $html);
+        $this->assertStringContainsString('Hubungi pengelola SiLafKa', $html);
+        $this->assertStringContainsString('data-auth-submit', $html);
+        $this->assertStringContainsString('login-submit-spinner', $html);
+        $this->assertStringNotContainsString('auth-card', $html);
+        $this->assertSame(1, substr_count($html, '<form'));
 
         $css = file_get_contents(public_path('css/app.css'));
 
-        $this->assertStringContainsString('backdrop-filter: blur', $css);
-        $this->assertStringContainsString('rgba(255, 255, 255, 0.96)', $css);
-        $this->assertStringContainsString('#e4e4e7', $css);
+        $this->assertStringContainsString('.login-brand {', $css);
+        $this->assertStringContainsString('.login-grid-pattern {', $css);
+        $this->assertStringContainsString('grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);', $css);
+        $this->assertStringContainsString('#0f172a', $css);
+        $this->assertStringContainsString('#e2e8f0', $css);
+        $this->assertStringContainsString('.login-submit-spinner {', $css);
+        $this->assertStringContainsString('.login-submit.is-loading .login-submit-spinner {', $css);
+    }
+
+    public function test_login_gagal_menampilkan_error_di_bawah_field(): void
+    {
+        $pengguna = Pengguna::factory()->create(['password' => 'benar123']);
+
+        $this->from('/login')->post('/login', [
+            'email' => $pengguna->email,
+            'password' => 'salah',
+        ])->assertRedirect('/login')
+            ->assertSessionHasErrors('email');
+
+        $html = $this->get('/login')->assertOk()->getContent();
+
+        $this->assertStringContainsString('Email atau kata sandi tidak sesuai.', $html);
+        $this->assertStringContainsString('aria-invalid="true"', $html);
+        $this->assertStringContainsString('login-error', $html);
+    }
+
+    public function test_login_mendukung_ingat_saya(): void
+    {
+        $pengguna = Pengguna::factory()->admin()->create(['password' => 'rahasia123']);
+
+        $this->post('/login', [
+            'email' => $pengguna->email,
+            'password' => 'rahasia123',
+            'remember' => '1',
+        ])->assertRedirect('/dashboard');
+
+        $this->assertAuthenticated();
+        $this->assertNotNull($pengguna->fresh()->getRememberToken());
     }
 
     public function test_gambar_latar_kampus_tersedia(): void
@@ -85,16 +137,14 @@ class UiPolishTest extends TestCase
         $this->assertStringContainsString("url('/images/kampus.jpg')", $css);
     }
 
-    public function test_halaman_login_memakai_kartu_tunggal_dan_toggle_kata_sandi(): void
+    public function test_halaman_login_memakai_toggle_kata_sandi_dan_akun_demo(): void
     {
         $html = $this->get('/login')->assertOk()->getContent();
 
-        $this->assertStringContainsString('auth-card--shadcn', $html);
-        $this->assertStringNotContainsString('auth-showcase', $html);
-        $this->assertStringNotContainsString('auth-card--simple', $html);
         $this->assertStringContainsString('data-password-toggle', $html);
         $this->assertStringContainsString('data-demo-email', $html);
         $this->assertStringContainsString('aria-label="Tampilkan kata sandi"', $html);
         $this->assertStringContainsString('role="alert"', $html);
+        $this->assertStringNotContainsString('auth-card', $html);
     }
 }
