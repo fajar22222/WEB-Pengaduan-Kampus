@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\PenggunaController;
 use App\Http\Controllers\Admin\PengaduanAdminController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PengaduanController;
+use App\Http\Controllers\TugasController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => redirect()->route('dashboard'));
@@ -27,6 +28,12 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::get('/pengaduan/{pengaduan}', [PengaduanController::class, 'show'])->name('pengaduan.show');
+
+    Route::middleware('role:petugas')->prefix('tugas')->name('tugas.')->group(function () {
+        Route::get('/', [TugasController::class, 'index'])->name('index');
+        Route::get('/{pengaduan}', [TugasController::class, 'show'])->name('show');
+        Route::post('/{pengaduan}/selesai', [TugasController::class, 'selesai'])->name('selesai');
+    });
 
     Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
         Route::get('/', fn () => 'admin')->name('home');

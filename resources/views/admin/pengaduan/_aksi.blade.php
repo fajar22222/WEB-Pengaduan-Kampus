@@ -42,7 +42,22 @@
         <p class="sub">Pengaduan sudah bersifat final; tidak ada aksi lanjutan.</p>
     @endif
 @elseif (auth()->user()->adalahPetugas() && $pengaduan->status === StatusPengaduan::Diproses)
-    <p class="sub">Gunakan halaman Tugas Saya untuk menandai pekerjaan selesai.</p>
+    @can('selesaikan', $pengaduan)
+        @if (Route::has('tugas.selesai'))
+            <form method="POST" action="{{ route('tugas.selesai', $pengaduan) }}" class="form-grid">
+                @csrf
+                <div class="field">
+                    <label for="catatan">Catatan Hasil</label>
+                    <textarea id="catatan" name="catatan" class="input" maxlength="2000"
+                              placeholder="Contoh: Komponen sudah diganti dan diuji.">{{ old('catatan') }}</textarea>
+                    <div class="hint">Opsional, akan tampil di linimasa pengaduan.</div>
+                </div>
+                <button class="btn" type="submit">Tandai Selesai</button>
+            </form>
+        @endif
+    @else
+        <p class="sub">Tugas ini bukan tanggung jawab Anda.</p>
+    @endcan
 @else
     <p class="sub">Tidak ada aksi yang tersedia untuk peran atau status ini.</p>
 @endif

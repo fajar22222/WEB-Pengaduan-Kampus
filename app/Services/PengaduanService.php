@@ -69,6 +69,11 @@ class PengaduanService
         );
     }
 
+    public function selesaikan(Pengaduan $pengaduan, Pengguna $petugas, ?string $catatan): void
+    {
+        $this->transisi($pengaduan, StatusPengaduan::Selesai, $petugas, $catatan);
+    }
+
     private function transisi(
         Pengaduan $pengaduan,
         StatusPengaduan $ke,
