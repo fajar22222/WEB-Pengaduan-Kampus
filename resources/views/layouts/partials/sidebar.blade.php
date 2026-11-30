@@ -25,7 +25,7 @@
     }
 @endphp
 
-<aside class="sidebar">
+<aside class="sidebar" id="sidebar">
     <div class="brand">
         <strong>Pengaduan Fasilitas</strong>
         <span>Sarpras Kampus</span>

@@ -37,7 +37,7 @@
     <div class="demo-box">
         <strong>Akun demo</strong><br>
         Admin: admin@gmail.com · Petugas: rizal@gmail.com<br>
-        Mahasiswa: andi@gmail.com · Dosen: (buat dari menu admin)<br>
+        Mahasiswa: andi@gmail.com · Dosen: citra@gmail.com<br>
         Kata sandi semua akun: <span class="mono">dummy123</span>
     </div>
 

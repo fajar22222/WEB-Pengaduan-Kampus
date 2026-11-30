@@ -9,8 +9,8 @@
             <p class="sub">Filter data lalu unduh laporan dalam format PDF atau Excel.</p>
         </div>
         <div class="actions">
-            <a class="btn" href="{{ route('admin.laporan.pdf', request()->query()) }}">Unduh PDF</a>
-            <a class="btn btn--ghost" href="{{ route('admin.laporan.excel', request()->query()) }}">Unduh Excel</a>
+            <a class="btn" href="{{ route('admin.laporan.pdf', request()->query()) }}"><x-icon name="download" /> Unduh PDF</a>
+            <a class="btn btn--ghost" href="{{ route('admin.laporan.excel', request()->query()) }}"><x-icon name="download" /> Unduh Excel</a>
         </div>
     </div>
 

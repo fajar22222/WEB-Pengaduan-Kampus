@@ -4,7 +4,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (toggle && sidebar) {
         toggle.addEventListener('click', function () {
-            sidebar.classList.toggle('open');
+            var terbuka = sidebar.classList.toggle('open');
+            toggle.setAttribute('aria-expanded', terbuka ? 'true' : 'false');
         });
     }
 

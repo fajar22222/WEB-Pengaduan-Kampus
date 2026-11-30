@@ -14,7 +14,10 @@
     <div class="main">
         <header class="topbar">
             <div class="topbar-left">
-                <button class="icon-btn" type="button" data-sidebar-toggle aria-label="Buka menu">&#9776;</button>
+                <button class="icon-btn" type="button" data-sidebar-toggle aria-label="Buka menu"
+                        aria-controls="sidebar" aria-expanded="false">
+                    <x-icon name="menu" />
+                </button>
                 <span class="topbar-title">@yield('title', 'Dasbor')</span>
             </div>
             <div class="topbar-right">
@@ -24,7 +27,10 @@
                 </span>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
-                    <button class="btn btn--ghost btn--sm" type="submit">Keluar</button>
+                    <button class="btn btn--ghost btn--sm" type="submit">
+                        <x-icon name="logout" />
+                        Keluar
+                    </button>
                 </form>
             </div>
         </header>

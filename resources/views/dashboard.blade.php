@@ -10,19 +10,40 @@
         </div>
         <div class="actions">
             @if (auth()->user()->adalahPelapor() && Route::has('pengaduan.create'))
-                <a class="btn" href="{{ route('pengaduan.create') }}">Buat Pengaduan</a>
+                <a class="btn" href="{{ route('pengaduan.create') }}"><x-icon name="plus" /> Buat Pengaduan</a>
             @elseif (auth()->user()->adalahAdmin() && Route::has('admin.pengaduan.index'))
-                <a class="btn" href="{{ route('admin.pengaduan.index') }}">Lihat Aduan Masuk</a>
+                <a class="btn" href="{{ route('admin.pengaduan.index') }}"><x-icon name="clipboard" /> Lihat Aduan Masuk</a>
             @elseif (Route::has('tugas.index'))
-                <a class="btn" href="{{ route('tugas.index') }}">Lihat Tugas</a>
+                <a class="btn" href="{{ route('tugas.index') }}"><x-icon name="briefcase" /> Lihat Tugas</a>
             @endif
         </div>
     </div>
 
+    @php
+        $kartu = [
+            ['label' => 'Total Pengaduan', 'nilai' => $ringkasan['total'], 'ikon' => 'clipboard', 'warna' => 'navy'],
+        ];
+
+        foreach (\App\Enums\StatusPengaduan::cases() as $indeks => $status) {
+            $kartu[] = [
+                'label' => $status->label(),
+                'nilai' => $ringkasan['per_status'][$status->value],
+                'ikon' => match ($status) {
+                    \App\Enums\StatusPengaduan::Menunggu => 'clock',
+                    \App\Enums\StatusPengaduan::Diverifikasi => 'shield-check',
+                    \App\Enums\StatusPengaduan::Ditolak => 'x-circle',
+                    \App\Enums\StatusPengaduan::Diproses => 'wrench',
+                    \App\Enums\StatusPengaduan::Selesai => 'check-circle',
+                },
+                'warna' => ['amber', 'teal', 'navy'][$indeks % 3],
+            ];
+        }
+    @endphp
+
     <div class="stat-grid">
-        <x-stat-card label="Total Pengaduan" :nilai="$ringkasan['total']" />
-        @foreach (\App\Enums\StatusPengaduan::cases() as $status)
-            <x-stat-card :label="$status->label()" :nilai="$ringkasan['per_status'][$status->value]" />
+        @foreach ($kartu as $item)
+            <x-stat-card :label="$item['label']" :nilai="$item['nilai']"
+                         :ikon="$item['ikon']" :warna="$item['warna']" />
         @endforeach
     </div>
 
