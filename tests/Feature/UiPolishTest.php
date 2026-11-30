@@ -32,4 +32,24 @@ class UiPolishTest extends TestCase
     {
         $this->get('/login')->assertSee('citra@gmail.com');
     }
+
+    public function test_gambar_latar_kampus_tersedia(): void
+    {
+        $this->assertFileExists(public_path('images/kampus.jpg'));
+
+        $css = file_get_contents(public_path('css/app.css'));
+
+        $this->assertStringContainsString("url('/images/kampus.jpg')", $css);
+    }
+
+    public function test_halaman_login_memakai_kartu_dua_kolom_dan_toggle_kata_sandi(): void
+    {
+        $html = $this->get('/login')->assertOk()->getContent();
+
+        $this->assertStringContainsString('auth-card--split', $html);
+        $this->assertStringContainsString('auth-showcase', $html);
+        $this->assertStringContainsString('data-password-toggle', $html);
+        $this->assertStringContainsString('aria-label="Tampilkan kata sandi"', $html);
+        $this->assertStringContainsString('role="alert"', $html);
+    }
 }

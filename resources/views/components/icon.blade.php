@@ -1,6 +1,6 @@
 @props(['name' => 'document'])
 
-<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+<svg {{ $attributes->merge(['class' => 'icon']) }} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
     @switch($name)
         @case('clipboard')
@@ -64,6 +64,14 @@
             @break
         @case('download')
             <path d="M12 3v12M7 10l5 5 5-5M4 21h16" />
+            @break
+        @case('eye')
+            <path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z" />
+            <circle cx="12" cy="12" r="2.8" />
+            @break
+        @case('eye-off')
+            <path d="M3 3l18 18M10.6 6.2A9.7 9.7 0 0 1 12 6c6.4 0 10 6 10 6a17 17 0 0 1-3.2 3.6M6.3 8.3C3.6 10 2 12 2 12s3.6 6 10 6c1.3 0 2.5-.3 3.6-.7" />
+            <path d="M9.9 10a3 3 0 0 0 4.2 4.2" />
             @break
         @case('arrow-left')
             <path d="M15 5l-7 7 7 7" />

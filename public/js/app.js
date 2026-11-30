@@ -9,6 +9,18 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
+    document.querySelectorAll('[data-password-toggle]').forEach(function (button) {
+        button.addEventListener('click', function () {
+            var field = document.getElementById('password');
+            var tampilkan = field.type === 'password';
+
+            field.type = tampilkan ? 'text' : 'password';
+            button.setAttribute('data-terlihat', tampilkan ? 'true' : 'false');
+            button.setAttribute('aria-pressed', tampilkan ? 'true' : 'false');
+            button.setAttribute('aria-label', tampilkan ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+        });
+    });
+
     document.querySelectorAll('[data-confirm]').forEach(function (form) {
         form.addEventListener('submit', function (event) {
             if (!window.confirm(form.getAttribute('data-confirm'))) {

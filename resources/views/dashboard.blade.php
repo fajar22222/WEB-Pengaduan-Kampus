@@ -5,7 +5,7 @@
 @section('content')
     <div class="page-head">
         <div>
-            <h1>Dasbor</h1>
+            <h1>Dashboard</h1>
             <p class="sub">Ringkasan pengaduan sesuai hak akses peran Anda.</p>
         </div>
         <div class="actions">
