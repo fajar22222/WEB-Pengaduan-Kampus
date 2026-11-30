@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Admin\KategoriController;
+use App\Http\Controllers\Admin\LokasiController;
 use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 
@@ -15,5 +17,10 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/dashboard', fn () => view('dashboard'))->name('dashboard');
 
-    Route::get('/admin', fn () => 'admin')->middleware('role:admin')->name('admin.home');
+    Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
+        Route::get('/', fn () => 'admin')->name('home');
+
+        Route::resource('lokasi', LokasiController::class)->except('show');
+        Route::resource('kategori', KategoriController::class)->except('show');
+    });
 });
