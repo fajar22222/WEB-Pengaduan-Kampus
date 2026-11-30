@@ -50,7 +50,7 @@
             @if (auth()->user()->adalahPelapor() && Route::has('pengaduan.create'))
                 <a class="btn" href="{{ route('pengaduan.create') }}"><x-icon name="plus" /> Buat Pengaduan</a>
             @elseif (auth()->user()->adalahAdmin() && Route::has('admin.pengaduan.index'))
-                <a class="btn" href="{{ route('admin.pengaduan.index') }}"><x-icon name="clipboard" /> Lihat Aduan Masuk</a>
+                <a class="btn" style="background:#1E45FB;border-color:#1E45FB;color:#fff" href="{{ route('admin.pengaduan.index') }}"><x-icon name="clipboard" /> Lihat Aduan Masuk</a>
             @elseif (Route::has('tugas.index'))
                 <a class="btn" href="{{ route('tugas.index') }}"><x-icon name="briefcase" /> Lihat Tugas</a>
             @endif
