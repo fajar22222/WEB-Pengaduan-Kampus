@@ -9,6 +9,13 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
+    document.querySelectorAll('[data-demo-email]').forEach(function (button) {
+        button.addEventListener('click', function () {
+            document.getElementById('email').value = button.getAttribute('data-demo-email');
+            document.getElementById('password').value = button.getAttribute('data-demo-password');
+        });
+    });
+
     document.querySelectorAll('[data-password-toggle]').forEach(function (button) {
         button.addEventListener('click', function () {
             var field = document.getElementById('password');

@@ -69,6 +69,14 @@
             <path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z" />
             <circle cx="12" cy="12" r="2.8" />
             @break
+        @case('mail')
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="M3 7l9 6 9-6" />
+            @break
+        @case('lock')
+            <rect x="5" y="10" width="14" height="11" rx="2" />
+            <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+            @break
         @case('eye-off')
             <path d="M3 3l18 18M10.6 6.2A9.7 9.7 0 0 1 12 6c6.4 0 10 6 10 6a17 17 0 0 1-3.2 3.6M6.3 8.3C3.6 10 2 12 2 12s3.6 6 10 6c1.3 0 2.5-.3 3.6-.7" />
             <path d="M9.9 10a3 3 0 0 0 4.2 4.2" />

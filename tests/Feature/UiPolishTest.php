@@ -42,8 +42,7 @@ class UiPolishTest extends TestCase
         $css = file_get_contents(public_path('css/app.css'));
 
         $this->assertStringContainsString('backdrop-filter: blur', $css);
-        $this->assertStringContainsString('rgba(255, 255, 255, 0.34)', $css);
-        $this->assertStringContainsString('.auth-headline {', $css);
+        $this->assertStringContainsString('rgba(255, 255, 255, 0.82)', $css);
     }
 
     public function test_gambar_latar_kampus_tersedia(): void
@@ -55,13 +54,14 @@ class UiPolishTest extends TestCase
         $this->assertStringContainsString("url('/images/kampus.jpg')", $css);
     }
 
-    public function test_halaman_login_memakai_kartu_dua_kolom_dan_toggle_kata_sandi(): void
+    public function test_halaman_login_memakai_kartu_tunggal_dan_toggle_kata_sandi(): void
     {
         $html = $this->get('/login')->assertOk()->getContent();
 
-        $this->assertStringContainsString('auth-card--split', $html);
-        $this->assertStringContainsString('auth-showcase', $html);
+        $this->assertStringContainsString('auth-card--simple', $html);
+        $this->assertStringNotContainsString('auth-showcase', $html);
         $this->assertStringContainsString('data-password-toggle', $html);
+        $this->assertStringContainsString('data-demo-email', $html);
         $this->assertStringContainsString('aria-label="Tampilkan kata sandi"', $html);
         $this->assertStringContainsString('role="alert"', $html);
     }
