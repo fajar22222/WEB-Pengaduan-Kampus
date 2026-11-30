@@ -1,0 +1,44 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\StorePengaduanRequest;
+use App\Models\KategoriKerusakan;
+use App\Models\Lokasi;
+use App\Models\Pengaduan;
+use App\Services\PengaduanService;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\View\View;
+
+class PengaduanController extends Controller
+{
+    public function __construct(private readonly PengaduanService $service)
+    {
+    }
+
+    public function index(): View
+    {
+        $pengaduan = Pengaduan::with(['lokasi', 'kategori'])
+            ->where('id_pengguna', auth()->user()->id_pengguna)
+            ->latest('tanggal_dibuat')
+            ->paginate(10);
+
+        return view('pengaduan.index', compact('pengaduan'));
+    }
+
+    public function create(): View
+    {
+        $lokasi = Lokasi::orderBy('nama_gedung')->orderBy('nama_ruangan')->get();
+        $kategori = KategoriKerusakan::orderBy('nama_kategori')->get();
+
+        return view('pengaduan.create', compact('lokasi', 'kategori'));
+    }
+
+    public function store(StorePengaduanRequest $request): RedirectResponse
+    {
+        $pengaduan = $this->service->buat($request->user(), $request->validated());
+
+        return redirect()->route('pengaduan.index')
+            ->with('success', 'Pengaduan berhasil dikirim dengan nomor '.$pengaduan->nomor_tiket.'.');
+    }
+}
