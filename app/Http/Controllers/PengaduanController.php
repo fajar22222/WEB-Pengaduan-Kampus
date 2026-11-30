@@ -48,10 +48,36 @@ class PengaduanController extends Controller
 
     public function store(StorePengaduanRequest $request): RedirectResponse
     {
-        $pengaduan = $this->service->buat($request->user(), $request->validated());
+        $data = $request->validated();
+        $data['id_lokasi'] = $this->resolveLokasi($data['lokasi']);
+
+        $pengaduan = $this->service->buat($request->user(), $data);
 
         return redirect()->route('pengaduan.show', $pengaduan)
             ->with('success', 'Pengaduan berhasil dikirim dengan nomor '.$pengaduan->nomor_tiket.'.');
+    }
+
+    private function resolveLokasi(string $teks): int
+    {
+        $teks = trim($teks);
+        $kunci = mb_strtolower($teks);
+
+        $lokasi = Lokasi::all()->first(function (Lokasi $item) use ($kunci) {
+            return mb_strtolower($item->label()) === $kunci
+                || mb_strtolower((string) $item->nama_gedung) === $kunci;
+        });
+
+        if ($lokasi) {
+            return $lokasi->id_lokasi;
+        }
+
+        $baru = Lokasi::create([
+            'nama_gedung' => $teks,
+            'lantai_gedung' => '-',
+            'nama_ruangan' => '-',
+        ]);
+
+        return $baru->id_lokasi;
     }
 
     public function show(Pengaduan $pengaduan): View

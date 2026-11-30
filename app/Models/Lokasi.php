@@ -30,6 +30,15 @@ class Lokasi extends Model
 
     public function label(): string
     {
+        $lantai = trim((string) $this->lantai_gedung);
+        $ruangan = trim((string) $this->nama_ruangan);
+        $manual = ($lantai === '' || $lantai === '-')
+            && ($ruangan === '' || $ruangan === '-');
+
+        if ($manual) {
+            return $this->nama_gedung;
+        }
+
         return "{$this->nama_gedung} - Lantai {$this->lantai_gedung} - {$this->nama_ruangan}";
     }
 }

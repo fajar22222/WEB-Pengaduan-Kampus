@@ -16,15 +16,20 @@
 
             <div class="form-row">
                 <div class="field">
-                    <label for="id_lokasi">Lokasi</label>
-                    <select id="id_lokasi" name="id_lokasi" class="input" required>
-                        <option value="">Pilih lokasi</option>
+                    <label for="lokasi">Lokasi / Alamat</label>
+                    <input id="lokasi" name="lokasi" class="input" required maxlength="255"
+                           list="daftar-lokasi" value="{{ old('lokasi') }}"
+                           placeholder="Ketik lokasi atau pilih dari saran"
+                           aria-describedby="lokasi-hint lokasi-error" @error('lokasi') aria-invalid="true" @enderror>
+                    <datalist id="daftar-lokasi">
                         @foreach ($lokasi as $item)
-                            <option value="{{ $item->id_lokasi }}" @selected(old('id_lokasi') == $item->id_lokasi)>
-                                {{ $item->label() }}
-                            </option>
+                            <option value="{{ $item->label() }}"></option>
                         @endforeach
-                    </select>
+                    </datalist>
+                    <div id="lokasi-hint" class="hint">Anda bisa memilih saran yang ada atau mengetik lokasi baru.</div>
+                    @error('lokasi')
+                        <div id="lokasi-error" class="error" role="alert">{{ $message }}</div>
+                    @enderror
                 </div>
 
                 <div class="field">

@@ -21,7 +21,7 @@ class PengaduanCreateTest extends TestCase
         $kategori = KategoriKerusakan::factory()->create();
 
         $this->actingAs($u)->post('/pengaduan', [
-            'id_lokasi' => $lokasi->id_lokasi,
+            'lokasi' => $lokasi->label(),
             'id_kategori' => $kategori->id_kategori,
             'judul' => 'AC bocor',
             'deskripsi' => 'Air menetes di meja.',
@@ -62,12 +62,47 @@ class PengaduanCreateTest extends TestCase
         $u = Pengguna::factory()->mahasiswa()->create();
 
         $this->actingAs($u)->post('/pengaduan', [
-            'id_lokasi' => 999,
+            'lokasi' => '',
             'id_kategori' => 999,
             'judul' => '',
             'deskripsi' => '',
-        ])->assertSessionHasErrors(['judul', 'deskripsi', 'id_lokasi', 'id_kategori']);
+        ])->assertSessionHasErrors(['judul', 'deskripsi', 'lokasi', 'id_kategori']);
 
         $this->assertSame(0, Pengaduan::count());
+    }
+
+    public function test_pelapor_dapat_mengetik_lokasi_baru_dan_lokasi_dibuat_otomatis(): void
+    {
+        $u = Pengguna::factory()->mahasiswa()->create();
+        $kategori = KategoriKerusakan::factory()->create();
+
+        $this->actingAs($u)->post('/pengaduan', [
+            'lokasi' => 'Koridor Gedung A Lantai 2',
+            'id_kategori' => $kategori->id_kategori,
+            'judul' => 'Lampu koridor mati',
+            'deskripsi' => 'Lampu padam sejak pagi.',
+        ])->assertRedirect();
+
+        $p = Pengaduan::firstOrFail();
+        $this->assertNotNull($p->id_lokasi);
+        $this->assertDatabaseHas('lokasi', ['nama_gedung' => 'Koridor Gedung A Lantai 2']);
+        $this->assertSame('Koridor Gedung A Lantai 2', $p->lokasi->label());
+    }
+
+    public function test_lokasi_baru_yang_sama_tidak_diduplikasi(): void
+    {
+        $u = Pengguna::factory()->mahasiswa()->create();
+        $kategori = KategoriKerusakan::factory()->create();
+        $lokasi = Lokasi::factory()->create(['nama_gedung' => 'Gedung FMIPA', 'lantai_gedung' => '1', 'nama_ruangan' => '101']);
+
+        $this->actingAs($u)->post('/pengaduan', [
+            'lokasi' => $lokasi->label(),
+            'id_kategori' => $kategori->id_kategori,
+            'judul' => 'Tes duplikat',
+            'deskripsi' => 'Cek tidak duplikat.',
+        ])->assertRedirect();
+
+        $this->assertSame(1, Lokasi::count());
+        $this->assertSame($lokasi->id_lokasi, Pengaduan::firstOrFail()->id_lokasi);
     }
 }

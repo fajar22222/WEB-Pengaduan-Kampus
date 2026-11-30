@@ -14,7 +14,7 @@ class StorePengaduanRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'id_lokasi' => ['required', 'integer', 'exists:lokasi,id_lokasi'],
+            'lokasi' => ['required', 'string', 'max:255'],
             'id_kategori' => ['required', 'integer', 'exists:kategori_kerusakan,id_kategori'],
             'judul' => ['required', 'string', 'max:150'],
             'deskripsi' => ['required', 'string', 'max:5000'],
@@ -24,7 +24,6 @@ class StorePengaduanRequest extends FormRequest
     public function attributes(): array
     {
         return [
-            'id_lokasi' => 'lokasi',
             'id_kategori' => 'kategori',
         ];
     }
