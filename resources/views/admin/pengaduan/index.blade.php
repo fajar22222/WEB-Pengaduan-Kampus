@@ -88,7 +88,32 @@
                     <td><x-status-badge :status="$item->status" /></td>
                     <td class="nowrap">{{ $item->tanggal_dibuat?->format('d/m/Y H:i') }}</td>
                     <td class="nowrap">
-                        <a class="btn btn--ghost btn--sm" href="{{ route('pengaduan.show', $item) }}">Detail</a>
+                        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+                            <a class="btn btn--ghost btn--sm" href="{{ route('pengaduan.show', $item) }}">Detail</a>
+                            @if (Route::has('admin.pengaduan.status'))
+                                <details>
+                                    <summary class="btn btn--ghost btn--sm" style="list-style:none;cursor:pointer">Status</summary>
+                                    <form method="POST" action="{{ route('admin.pengaduan.status', $item) }}"
+                                          style="margin-top:8px;display:grid;gap:6px;min-width:180px">
+                                        @csrf
+                                        @method('PATCH')
+                                        <select name="status" class="input" style="padding:6px 8px;font-size:12px" aria-label="Status baru">
+                                            @foreach ($statusPeta as $nilai => $label)
+                                                <option value="{{ $nilai }}" @selected($item->status->value === $nilai)>{{ $label }}</option>
+                                            @endforeach
+                                        </select>
+                                        <select name="id_petugas" class="input" style="padding:6px 8px;font-size:12px" aria-label="Petugas (opsional)">
+                                            <option value="">Petugas (opsional)</option>
+                                            @foreach ($petugasList as $petugas)
+                                                <option value="{{ $petugas->id_pengguna }}" @selected($item->id_petugas === $petugas->id_pengguna)>{{ $petugas->nama }}</option>
+                                            @endforeach
+                                        </select>
+                                        <input name="catatan" class="input" style="padding:6px 8px;font-size:12px" maxlength="2000" placeholder="Catatan (opsional)" aria-label="Catatan">
+                                        <button class="btn btn--sm" type="submit">Simpan</button>
+                                    </form>
+                                </details>
+                            @endif
+                        </div>
                     </td>
                 </tr>
             @empty

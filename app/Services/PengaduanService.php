@@ -74,6 +74,38 @@ class PengaduanService
         $this->transisi($pengaduan, StatusPengaduan::Selesai, $petugas, $catatan);
     }
 
+    public function ubahStatus(
+        Pengaduan $pengaduan,
+        StatusPengaduan $ke,
+        Pengguna $aktor,
+        ?string $catatan = null,
+        ?int $idPetugas = null,
+    ): void {
+        DB::transaction(function () use ($pengaduan, $ke, $aktor, $catatan, $idPetugas) {
+            $baris = Pengaduan::whereKey($pengaduan->id_pengaduan)->lockForUpdate()->firstOrFail();
+            $dari = $baris->status;
+
+            if ($dari === $ke) {
+                return;
+            }
+
+            $baris->status = $ke->value;
+            $baris->tanggal_diperbarui = now();
+
+            if ($idPetugas !== null) {
+                $baris->id_petugas = $idPetugas;
+            }
+
+            if ($ke === StatusPengaduan::Ditolak && filled($catatan)) {
+                $baris->catatan_admin = $catatan;
+            }
+
+            $baris->save();
+
+            $this->audit->catat($baris, $dari, $ke, $aktor, $catatan);
+        });
+    }
+
     private function transisi(
         Pengaduan $pengaduan,
         StatusPengaduan $ke,

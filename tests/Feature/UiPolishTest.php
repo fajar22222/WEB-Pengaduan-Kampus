@@ -11,7 +11,7 @@ class UiPolishTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_dasbor_memakai_tiga_warna_kartu_dan_ikon_vektor(): void
+    public function test_dasbor_memakai_warna_kartu_semantik_dan_ikon_vektor(): void
     {
         $admin = Pengguna::factory()->admin()->create();
 
@@ -23,7 +23,7 @@ class UiPolishTest extends TestCase
         $warna = array_values(array_unique($cocokan[1]));
         sort($warna);
 
-        $this->assertSame(['amber', 'navy', 'teal'], $warna);
+        $this->assertSame(['amber', 'emerald', 'indigo', 'slate'], $warna);
         $this->assertStringContainsString('<svg', $html);
         $this->assertStringContainsString('aria-hidden="true"', $html);
         $this->assertStringNotContainsString('&#9776;', $html);

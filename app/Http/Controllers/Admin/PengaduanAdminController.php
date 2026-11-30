@@ -6,6 +6,7 @@ use App\Enums\StatusPengaduan;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\DisposisiPengaduanRequest;
 use App\Http\Requests\TolakPengaduanRequest;
+use App\Http\Requests\UpdateStatusPengaduanRequest;
 use App\Models\KategoriKerusakan;
 use App\Models\Lokasi;
 use App\Models\Pengaduan;
@@ -55,6 +56,7 @@ class PengaduanAdminController extends Controller
             'statusPeta' => StatusPengaduan::peta(),
             'kategori' => KategoriKerusakan::orderBy('nama_kategori')->get(),
             'lokasi' => Lokasi::orderBy('nama_gedung')->orderBy('nama_ruangan')->get(),
+            'petugasList' => Pengguna::where('peran', 'petugas')->orderBy('nama')->get(),
         ]);
     }
 
@@ -97,5 +99,20 @@ class PengaduanAdminController extends Controller
         }
 
         return back()->with('success', 'Tugas berhasil didisposisikan kepada '.$petugas->nama.'.');
+    }
+
+    public function updateStatus(UpdateStatusPengaduanRequest $request, Pengaduan $pengaduan): RedirectResponse
+    {
+        $status = StatusPengaduan::from($request->validated('status'));
+
+        $this->service->ubahStatus(
+            $pengaduan,
+            $status,
+            $request->user(),
+            $request->validated('catatan'),
+            $request->validated('id_petugas') ? (int) $request->validated('id_petugas') : null,
+        );
+
+        return back()->with('success', 'Status pengaduan diperbarui menjadi '.$status->label().'.');
     }
 }

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Dasbor')
+@section('title', 'Dashboard')
 
 @section('content')
     @php
@@ -9,8 +9,8 @@
                 'label' => 'Total Pengaduan',
                 'nilai' => $ringkasan['total'],
                 'ikon' => 'clipboard',
-                'warna' => 'navy',
-                'catatan' => 'pengaduan tercatat',
+                'warna' => 'slate',
+                'catatan' => 'ringkasan keseluruhan data',
             ],
             [
                 'label' => 'Menunggu',
@@ -23,14 +23,14 @@
                 'label' => 'Diproses',
                 'nilai' => $ringkasan['per_status']['Diproses'],
                 'ikon' => 'wrench',
-                'warna' => 'teal',
+                'warna' => 'indigo',
                 'catatan' => 'sedang ditangani',
             ],
             [
                 'label' => 'Selesai',
                 'nilai' => $ringkasan['per_status']['Selesai'],
                 'ikon' => 'check-circle',
-                'warna' => 'navy',
+                'warna' => 'emerald',
                 'catatan' => 'telah diselesaikan',
             ],
         ];

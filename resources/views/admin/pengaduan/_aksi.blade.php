@@ -41,6 +41,44 @@
     @else
         <p class="sub">Pengaduan sudah bersifat final; tidak ada aksi lanjutan.</p>
     @endif
+
+    @if (Route::has('admin.pengaduan.status'))
+        <hr style="margin:16px 0;border:0;border-top:1px solid #e2e8f0">
+        <details>
+            <summary style="cursor:pointer;font-weight:600;color:#334155;font-size:13px">Ubah Status Manual</summary>
+            <form method="POST" action="{{ route('admin.pengaduan.status', $pengaduan) }}" class="form-grid" style="margin-top:12px">
+                @csrf
+                @method('PATCH')
+                <div class="field">
+                    <label for="status_ubah">Status Baru</label>
+                    <select id="status_ubah" name="status" class="input" required>
+                        @foreach (StatusPengaduan::cases() as $s)
+                            <option value="{{ $s->value }}" @selected(old('status', $pengaduan->status->value) === $s->value)>
+                                {{ $s->label() }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="id_petugas_ubah">Petugas (opsional)</label>
+                    <select id="id_petugas_ubah" name="id_petugas" class="input">
+                        <option value="">— Tidak diubah —</option>
+                        @foreach ($petugasList as $petugas)
+                            <option value="{{ $petugas->id_pengguna }}" @selected((string) old('id_petugas', $pengaduan->id_petugas) === (string) $petugas->id_pengguna)>
+                                {{ $petugas->nama }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="catatan_ubah">Catatan / Tanggapan</label>
+                    <textarea id="catatan_ubah" name="catatan" class="input" maxlength="2000"
+                              placeholder="Opsional: keterangan perubahan status">{{ old('catatan') }}</textarea>
+                </div>
+                <button class="btn" type="submit">Simpan Status</button>
+            </form>
+        </details>
+    @endif
 @elseif (auth()->user()->adalahPetugas() && $pengaduan->status === StatusPengaduan::Diproses)
     @can('selesaikan', $pengaduan)
         @if (Route::has('tugas.selesai'))

@@ -321,7 +321,19 @@ p {
 }
 
 .stat--amber {
-    border-top-color: var(--amber);
+    border-top-color: #f59e0b;
+}
+
+.stat--slate {
+    border-top-color: #64748b;
+}
+
+.stat--indigo {
+    border-top-color: #6366f1;
+}
+
+.stat--emerald {
+    border-top-color: #10b981;
 }
 
 .stat-head {
@@ -351,8 +363,23 @@ p {
 }
 
 .stat--amber .stat-icon {
-    background: #fdf0dc;
-    color: var(--amber);
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.stat--slate .stat-icon {
+    background: #f1f5f9;
+    color: #334155;
+}
+
+.stat--indigo .stat-icon {
+    background: #e0e7ff;
+    color: #4338ca;
+}
+
+.stat--emerald .stat-icon {
+    background: #d1fae5;
+    color: #047857;
 }
 
 .stat-label {
@@ -1980,6 +2007,35 @@ body {
 .stat-trend .icon {
     width: 12px;
     height: 12px;
+}
+
+.stat--slate .stat-trend,
+.stat--slate .stat-trend .icon {
+    color: #475569;
+}
+
+.stat--amber .stat-trend,
+.stat--amber .stat-trend .icon {
+    color: #b45309;
+}
+
+.stat--indigo .stat-trend,
+.stat--indigo .stat-trend .icon {
+    color: #4338ca;
+}
+
+.stat--emerald .stat-trend,
+.stat--emerald .stat-trend .icon {
+    color: #047857;
+}
+
+.stat--navy .stat-trend,
+.stat--navy .stat-trend .icon {
+    color: var(--navy);
+}
+
+.stat--teal .stat-trend,
+.stat--teal .stat-trend .icon {
     color: var(--teal);
 }
 

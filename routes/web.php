@@ -50,6 +50,8 @@ Route::middleware('auth')->group(function () {
             ->name('pengaduan.tolak');
         Route::post('/pengaduan/{pengaduan}/disposisi', [PengaduanAdminController::class, 'disposisi'])
             ->name('pengaduan.disposisi');
+        Route::patch('/pengaduan/{pengaduan}/status', [PengaduanAdminController::class, 'updateStatus'])
+            ->name('pengaduan.status');
 
         Route::get('/audit', [AuditController::class, 'index'])->name('audit.index');
 
