@@ -3,33 +3,52 @@
 @section('title', 'Buat Akun')
 
 @section('content')
-    <div class="login-page">
-        <div class="login-sky" aria-hidden="true">
-            <span class="login-sky-glow"></span>
-            <div class="login-ambient login-ambient--one"></div>
-            <div class="login-ambient login-ambient--two"></div>
-            <div class="login-ambient login-ambient--three"></div>
-        </div>
+    <div class="login-split">
+        <section class="login-photo" aria-label="Gedung utama FMIPA">
+            <img src="{{ asset('images/gedung-utama-fmipa.jpg') }}" alt="Gedung utama FMIPA" class="login-photo-img">
+            <div class="login-photo-overlay"></div>
 
-        <div class="login-brand">
-            <span class="login-brand-mark" aria-hidden="true">
-                <img src="{{ asset('images/logo-silafka.jpeg') }}" alt="">
-            </span>
-            <span class="login-brand-text">
-                <strong>SiLafKa</strong>
-                <span>Sistem Informasi Layanan Fasilitas Kampus</span>
-            </span>
-        </div>
-
-        <main class="login-main">
-            <section class="login-card login-card--register" aria-labelledby="register-title">
-                <span class="login-card-icon" aria-hidden="true">
-                    <x-icon name="users" />
+            <div class="login-photo-brand">
+                <span class="login-brand-mark" aria-hidden="true">
+                    <img src="{{ asset('images/logo-silafka.jpeg') }}" alt="">
                 </span>
+                <span class="login-brand-text login-brand-text--light">
+                    <strong>SiLafKa</strong>
+                    <span>Sistem Informasi Layanan Fasilitas Kampus</span>
+                </span>
+            </div>
 
+            <div class="login-photo-content">
+                <p class="login-photo-kicker">Sistem Informasi Layanan Fasilitas Kampus</p>
+                <h1 class="login-photo-title">
+                    Layanan Fasilitas
+                    <span>Kampus</span>
+                </h1>
+                <p class="login-photo-lead">
+                    Buat akun pelapor untuk mengirim dan memantau pengaduan fasilitas kampus
+                    secara cepat, terstruktur, dan transparan.
+                </p>
+                <div class="login-photo-tags" aria-label="Tag SiLafKa">
+                    <span class="login-tag"># SiLafKa</span>
+                    <span class="login-tag"># Layanan Fasilitas</span>
+                    <span class="login-tag"># Kampus</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="login-form-panel" aria-labelledby="register-title">
+            <div class="login-form-topbar">
+                <a href="{{ route('login') }}" class="login-icon-btn" aria-label="Kembali ke halaman masuk">
+                    <x-icon name="arrow-left" />
+                </a>
+                <a href="{{ route('login') }}" class="login-pill-btn">Masuk</a>
+            </div>
+
+            <div class="login-form-wrap">
                 <header class="login-head">
-                    <h1 id="register-title">Buat akun SiLafKa</h1>
-                    <p>Daftarkan akun pelapor untuk mengirim dan memantau pengaduan fasilitas kampus.</p>
+                    <p class="login-kicker">Mulai Bergabung</p>
+                    <h2 id="register-title">Buat akun SiLafKa</h2>
+                    <p>Lengkapi data berikut untuk mendaftar sebagai pelapor fasilitas kampus.</p>
                 </header>
 
                 <div class="alert alert--error login-alert" role="alert" aria-live="assertive"
@@ -56,7 +75,7 @@
                     </div>
 
                     <div class="login-field">
-                        <label class="login-label" for="email">Email kampus</label>
+                        <label class="login-label" for="email">Email</label>
                         <div class="login-input">
                             <x-icon name="mail" class="login-input-icon" />
                             <input id="email" type="email" name="email" value="{{ old('email') }}"
@@ -75,8 +94,7 @@
                             <div class="login-input">
                                 <x-icon name="document" class="login-input-icon" />
                                 <input id="nomor_induk" type="text" name="nomor_induk" value="{{ old('nomor_induk') }}"
-                                       class="login-control" autocomplete="off"
-                                       placeholder="NIM / NIP"
+                                       class="login-control" autocomplete="off" placeholder="NIM / NIP"
                                        aria-describedby="nomor_induk-error" @error('nomor_induk') aria-invalid="true" @enderror>
                             </div>
                             @error('nomor_induk')
@@ -142,7 +160,7 @@
                     Sudah punya akun?
                     <a class="login-link login-link--strong" href="{{ route('login') }}">Masuk</a>
                 </p>
-            </section>
-        </main>
+            </div>
+        </section>
     </div>
 @endsection
