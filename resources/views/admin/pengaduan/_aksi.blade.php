@@ -20,7 +20,22 @@
             <button class="btn btn--danger" type="submit">Tolak Pengaduan</button>
         </form>
     @elseif ($pengaduan->status === StatusPengaduan::Diverifikasi)
-        <p class="sub">Pengaduan terverifikasi. Pilih petugas untuk mendisposisikan tugas.</p>
+        <form method="POST" action="{{ route('admin.pengaduan.disposisi', $pengaduan) }}" class="form-grid">
+            @csrf
+            <div class="field">
+                <label for="id_petugas">Petugas Penangani</label>
+                <select id="id_petugas" name="id_petugas" class="input" required>
+                    <option value="">Pilih petugas</option>
+                    @foreach ($petugasList as $petugas)
+                        <option value="{{ $petugas->id_pengguna }}" @selected(old('id_petugas') == $petugas->id_pengguna)>
+                            {{ $petugas->nama }}
+                        </option>
+                    @endforeach
+                </select>
+                <div class="hint">Status akan berubah menjadi Diproses setelah disposisi.</div>
+            </div>
+            <button class="btn" type="submit">Disposisikan</button>
+        </form>
     @elseif ($pengaduan->status === StatusPengaduan::Diproses)
         <p class="sub">Pengaduan sedang ditangani oleh {{ $pengaduan->petugas?->nama ?? 'petugas' }}.</p>
     @else

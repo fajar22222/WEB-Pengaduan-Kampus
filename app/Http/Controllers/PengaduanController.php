@@ -6,6 +6,7 @@ use App\Http\Requests\StorePengaduanRequest;
 use App\Models\KategoriKerusakan;
 use App\Models\Lokasi;
 use App\Models\Pengaduan;
+use App\Models\Pengguna;
 use App\Services\PengaduanService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
@@ -48,6 +49,9 @@ class PengaduanController extends Controller
 
         $pengaduan->load(['pelapor', 'lokasi', 'kategori', 'petugas', 'riwayat.pengguna']);
 
-        return view('pengaduan.show', compact('pengaduan'));
+        return view('pengaduan.show', [
+            'pengaduan' => $pengaduan,
+            'petugasList' => Pengguna::where('peran', 'petugas')->orderBy('nama')->get(),
+        ]);
     }
 }

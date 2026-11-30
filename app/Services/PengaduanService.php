@@ -56,6 +56,19 @@ class PengaduanService
         );
     }
 
+    public function disposisi(Pengaduan $pengaduan, Pengguna $admin, Pengguna $petugas): void
+    {
+        $this->transisi(
+            $pengaduan,
+            StatusPengaduan::Diproses,
+            $admin,
+            null,
+            function (Pengaduan $baris) use ($petugas) {
+                $baris->id_petugas = $petugas->id_pengguna;
+            }
+        );
+    }
+
     private function transisi(
         Pengaduan $pengaduan,
         StatusPengaduan $ke,

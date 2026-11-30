@@ -4,10 +4,12 @@ namespace App\Http\Controllers\Admin;
 
 use App\Enums\StatusPengaduan;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\DisposisiPengaduanRequest;
 use App\Http\Requests\TolakPengaduanRequest;
 use App\Models\KategoriKerusakan;
 use App\Models\Lokasi;
 use App\Models\Pengaduan;
+use App\Models\Pengguna;
 use App\Services\PengaduanService;
 use DomainException;
 use Illuminate\Http\RedirectResponse;
@@ -80,5 +82,20 @@ class PengaduanAdminController extends Controller
         }
 
         return back()->with('success', 'Pengaduan ditolak.');
+    }
+
+    public function disposisi(DisposisiPengaduanRequest $request, Pengaduan $pengaduan): RedirectResponse
+    {
+        $this->authorize('disposisi', $pengaduan);
+
+        $petugas = Pengguna::findOrFail($request->validated('id_petugas'));
+
+        try {
+            $this->service->disposisi($pengaduan, auth()->user(), $petugas);
+        } catch (DomainException $e) {
+            return back()->with('error', $e->getMessage());
+        }
+
+        return back()->with('success', 'Tugas berhasil didisposisikan kepada '.$petugas->nama.'.');
     }
 }

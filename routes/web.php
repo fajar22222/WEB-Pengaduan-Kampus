@@ -36,6 +36,8 @@ Route::middleware('auth')->group(function () {
             ->name('pengaduan.verifikasi');
         Route::post('/pengaduan/{pengaduan}/tolak', [PengaduanAdminController::class, 'tolak'])
             ->name('pengaduan.tolak');
+        Route::post('/pengaduan/{pengaduan}/disposisi', [PengaduanAdminController::class, 'disposisi'])
+            ->name('pengaduan.disposisi');
 
         Route::resource('lokasi', LokasiController::class)->except('show');
         Route::resource('kategori', KategoriController::class)->except('show');
