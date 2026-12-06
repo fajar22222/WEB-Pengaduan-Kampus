@@ -66,7 +66,8 @@ class PengaduanPublikTest extends TestCase
     {
         $this->get('/')
             ->assertOk()
-            ->assertSee('Pelaporan Mahasiswa')
+            ->assertSee('Layanan Pelaporan Publik')
+            ->assertSee('Lapor Kerusakan Fasilitas')
             ->assertSee('Login Admin')
             ->assertSee('Mahasiswa')
             ->assertSee('Dosen');

@@ -96,6 +96,22 @@ document.addEventListener('DOMContentLoaded', function () {
         aturIdentitas();
     }
 
+    document.querySelectorAll('[data-lapor-form]').forEach(function (form) {
+        form.addEventListener('submit', function () {
+            var tombol = form.querySelector('[data-lapor-submit]');
+            var label = form.querySelector('[data-lapor-label]');
+
+            if (tombol) {
+                tombol.classList.add('is-loading');
+                tombol.disabled = true;
+            }
+
+            if (label) {
+                label.textContent = 'Mengirim...';
+            }
+        });
+    });
+
     document.querySelectorAll('[data-confirm]').forEach(function (form) {
         form.addEventListener('submit', function (event) {
             if (!window.confirm(form.getAttribute('data-confirm'))) {
