@@ -1682,7 +1682,7 @@ body {
     max-width: 1440px;
     margin: 24px auto;
     border-radius: 18px;
-    overflow: hidden;
+    overflow: clip;
     background: #fafafa;
     box-shadow: 0 24px 60px rgba(15, 42, 74, 0.18);
 }
