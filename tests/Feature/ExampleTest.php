@@ -13,7 +13,8 @@ class ExampleTest extends TestCase
     {
         $this->get('/')
             ->assertOk()
-            ->assertSee('Lapor Kerusakan Fasilitas')
+            ->assertSee('Lapor Kerusakan')
+            ->assertSee('tanpa perlu login')
             ->assertSee('Login Admin');
     }
 }

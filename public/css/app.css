@@ -2348,6 +2348,7 @@ body {
 .public-login-btn .icon { width:15px; height:15px; }
 .public-main { width:min(960px, calc(100% - 48px)); margin:28px auto; flex:1; }
 .public-page-head { margin-bottom:20px; }
+.public-page-head .public-sub { max-width:600px; font-size:15px; line-height:1.6; }
 .public-title { margin:6px 0 8px; font-size:32px; line-height:1.15; color:#0f172a; }
 .public-sub { margin:0; color:#64748b; max-width:720px; }
 .public-card { background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:24px; box-shadow:0 8px 24px rgba(15,23,42,.04); }

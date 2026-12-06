@@ -4,12 +4,9 @@
 
 @section('content')
     <div class="public-page-head">
-        <p class="eyebrow">Layanan Pelaporan Publik</p>
-        <h1 class="public-title">Lapor Kerusakan Fasilitas</h1>
-        <p class="public-sub">
-            Sampaikan kerusakan fasilitas kampus tanpa perlu login. Isi data diri dan detail kerusakan,
-            lalu simpan nomor tiket untuk memantau status laporan.
-        </p>
+        <p class="eyebrow">Pelaporan Fasilitas</p>
+        <h1 class="public-title">Lapor Kerusakan</h1>
+        <p class="public-sub">Sampaikan kerusakan fasilitas kampus tanpa perlu login.</p>
     </div>
 
     <div class="public-card">
