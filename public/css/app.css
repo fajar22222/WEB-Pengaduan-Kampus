@@ -2307,3 +2307,31 @@ body {
 .panel--fill:last-child {
     margin-bottom: 0;
 }
+
+/* Public pelapor pages */
+.public-body { margin:0; background:#f8fafc; color:#0f172a; font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; }
+.public-shell { min-height:100vh; display:flex; flex-direction:column; }
+.public-topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px 28px; background:#fff; border-bottom:1px solid #e2e8f0; position:sticky; top:0; z-index:10; }
+.public-brand { display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:#0f172a; font-weight:800; letter-spacing:.04em; }
+.public-brand-logo { width:38px; height:38px; object-fit:contain; border-radius:10px; }
+.public-brand-name { font-size:20px; }
+.public-nav { display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+.public-nav-link { color:#475569; text-decoration:none; font-size:14px; font-weight:600; }
+.public-nav-link:hover,.public-nav-link.is-active { color:#1E45FB; }
+.public-nav-link--muted { color:#64748b; }
+.public-main { width:min(960px, calc(100% - 48px)); margin:28px auto; flex:1; }
+.public-page-head { margin-bottom:20px; }
+.public-title { margin:6px 0 8px; font-size:32px; line-height:1.15; color:#0f172a; }
+.public-sub { margin:0; color:#64748b; max-width:720px; }
+.public-card { background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:24px; box-shadow:0 8px 24px rgba(15,23,42,.04); }
+.public-card--narrow { max-width:720px; }
+.public-footer { padding:18px 28px; color:#64748b; font-size:13px; border-top:1px solid #e2e8f0; background:#fff; }
+.ticket-box { padding:18px; border:1px solid #bfdbfe; background:#eff6ff; border-radius:14px; text-align:center; }
+.ticket-label { font-size:12px; font-weight:700; color:#1d4ed8; text-transform:uppercase; letter-spacing:.08em; }
+.ticket-number { margin-top:8px; font-size:30px; font-weight:800; color:#1e3a8a; letter-spacing:.03em; }
+@media (max-width: 720px) {
+  .public-topbar { padding:14px 16px; flex-direction:column; align-items:flex-start; }
+  .public-main { width:min(960px, calc(100% - 32px)); margin:20px auto; }
+  .public-title { font-size:26px; }
+  .public-card { padding:18px; }
+}

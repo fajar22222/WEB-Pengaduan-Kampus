@@ -1,0 +1,98 @@
+@extends('layouts.public')
+
+@section('title', 'Lapor Kerusakan')
+
+@section('content')
+    <div class="public-page-head">
+        <p class="eyebrow">Layanan Pelapor</p>
+        <h1 class="public-title">Lapor Kerusakan Fasilitas</h1>
+        <p class="public-sub">Mahasiswa dan dosen dapat melaporkan kerusakan tanpa login. Isi data diri dan detail kerusakan dengan jelas.</p>
+    </div>
+
+    <div class="public-card">
+        <form method="POST" action="{{ route('lapor.store') }}" class="form-grid">
+            @csrf
+
+            <div class="form-grid form-grid--2">
+                <div class="field">
+                    <label for="nama">Nama Lengkap</label>
+                    <input id="nama" name="nama" class="input" required maxlength="100" value="{{ old('nama') }}" placeholder="Nama sesuai identitas">
+                    @error('nama') <div class="error" role="alert">{{ $message }}</div> @enderror
+                </div>
+                <div class="field">
+                    <label for="peran">Saya melapor sebagai</label>
+                    <select id="peran" name="peran" class="input" required>
+                        <option value="">Pilih peran</option>
+                        <option value="mahasiswa" @selected(old('peran') === 'mahasiswa')>Mahasiswa</option>
+                        <option value="dosen" @selected(old('peran') === 'dosen')>Dosen</option>
+                    </select>
+                    @error('peran') <div class="error" role="alert">{{ $message }}</div> @enderror
+                </div>
+            </div>
+
+            <div class="form-grid form-grid--2">
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" class="input" required maxlength="100" value="{{ old('email') }}" placeholder="nama@email.com">
+                    <div class="hint">Gunakan email yang sama saat cek status pengaduan.</div>
+                    @error('email') <div class="error" role="alert">{{ $message }}</div> @enderror
+                </div>
+                <div class="field">
+                    <label for="nomor_induk">NIM / NIDN (opsional)</label>
+                    <input id="nomor_induk" name="nomor_induk" class="input" maxlength="30" value="{{ old('nomor_induk') }}" placeholder="Contoh: 22012345">
+                    @error('nomor_induk') <div class="error" role="alert">{{ $message }}</div> @enderror
+                </div>
+            </div>
+
+            <div class="form-grid form-grid--2">
+                <div class="field">
+                    <label for="lokasi">Lokasi / Alamat</label>
+                    <input id="lokasi" name="lokasi" class="input" required maxlength="255"
+                           list="daftar-lokasi" value="{{ old('lokasi') }}"
+                           placeholder="Ketik lokasi atau pilih dari saran"
+                           aria-describedby="lokasi-hint" @error('lokasi') aria-invalid="true" @enderror>
+                    <datalist id="daftar-lokasi">
+                        @foreach ($lokasi as $item)
+                            <option value="{{ $item->label() }}"></option>
+                        @endforeach
+                    </datalist>
+                    <div id="lokasi-hint" class="hint">Anda bisa memilih saran yang ada atau mengetik lokasi baru.</div>
+                    @error('lokasi') <div class="error" role="alert">{{ $message }}</div> @enderror
+                </div>
+
+                <div class="field">
+                    <label for="id_kategori">Kategori Kerusakan</label>
+                    <select id="id_kategori" name="id_kategori" class="input" required>
+                        <option value="">Pilih kategori</option>
+                        @foreach ($kategori as $item)
+                            <option value="{{ $item->id_kategori }}" @selected(old('id_kategori') == $item->id_kategori)>
+                                {{ $item->nama_kategori }}
+                            </option>
+                        @endforeach
+                    </select>
+                    @error('id_kategori') <div class="error" role="alert">{{ $message }}</div> @enderror
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="judul">Judul Pengaduan</label>
+                <input id="judul" name="judul" class="input" required maxlength="150"
+                       value="{{ old('judul') }}" placeholder="Contoh: AC bocor di ruang kelas">
+                @error('judul') <div class="error" role="alert">{{ $message }}</div> @enderror
+            </div>
+
+            <div class="field">
+                <label for="deskripsi">Deskripsi Kerusakan</label>
+                <textarea id="deskripsi" name="deskripsi" class="input" required maxlength="5000"
+                          placeholder="Jelaskan kondisi kerusakan, sejak kapan, dan dampaknya.">{{ old('deskripsi') }}</textarea>
+                <div class="hint">Maksimal 5000 karakter.</div>
+                @error('deskripsi') <div class="error" role="alert">{{ $message }}</div> @enderror
+            </div>
+
+            <div class="form-actions">
+                <button class="btn" style="background:#1E45FB;border-color:#1E45FB;color:#fff" type="submit">Kirim Pengaduan</button>
+                <a class="btn btn--ghost" href="{{ route('lapor.cek') }}">Cek Status Pengaduan</a>
+            </div>
+        </form>
+    </div>
+@endsection

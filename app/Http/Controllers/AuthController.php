@@ -31,6 +31,17 @@ class AuthController extends Controller
             ]);
         }
 
+        $pengguna = $request->user();
+        if ($pengguna && $pengguna->adalahPelapor()) {
+            Auth::logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            throw ValidationException::withMessages([
+                'email' => 'Login hanya untuk admin dan petugas. Pelapor silakan gunakan menu Lapor Kerusakan.',
+            ]);
+        }
+
         $request->session()->regenerate();
 
         return redirect()->route('dashboard');

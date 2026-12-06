@@ -3,10 +3,12 @@
 namespace App\Services;
 
 use App\Enums\StatusPengaduan;
+use App\Models\Lokasi;
 use App\Models\Pengaduan;
 use App\Models\Pengguna;
 use DomainException;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class PengaduanService
 {
@@ -36,6 +38,73 @@ class PengaduanService
 
             return $pengaduan;
         });
+    }
+
+    public function buatDariPublik(array $data): Pengaduan
+    {
+        return DB::transaction(function () use ($data) {
+            $email = mb_strtolower(trim((string) $data['email']));
+            $pelapor = Pengguna::whereRaw('LOWER(email) = ?', [$email])->first();
+
+            if (! $pelapor) {
+                $pelapor = Pengguna::create([
+                    'nama' => $data['nama'],
+                    'email' => $email,
+                    'password' => Str::random(40),
+                    'nomor_induk' => $data['nomor_induk'] ?? null,
+                    'peran' => $data['peran'],
+                ]);
+            } else {
+                $perbarui = [];
+                if (blank($pelapor->nomor_induk) && filled($data['nomor_induk'] ?? null)) {
+                    $perbarui['nomor_induk'] = $data['nomor_induk'];
+                }
+                if ($pelapor->nama !== $data['nama'] && filled($pelapor->nama) === false) {
+                    $perbarui['nama'] = $data['nama'];
+                }
+                if ($perbarui !== []) {
+                    $pelapor->update($perbarui);
+                }
+            }
+
+            $idLokasi = $this->resolveLokasi($data['lokasi']);
+
+            $pengaduan = Pengaduan::create([
+                'id_pengguna' => $pelapor->id_pengguna,
+                'id_kategori' => $data['id_kategori'],
+                'id_lokasi' => $idLokasi,
+                'judul' => $data['judul'],
+                'deskripsi' => $data['deskripsi'],
+                'status' => StatusPengaduan::Menunggu->value,
+            ]);
+
+            $this->audit->catat($pengaduan, null, StatusPengaduan::Menunggu, $pelapor);
+
+            return $pengaduan;
+        });
+    }
+
+    public function resolveLokasi(string $teks): int
+    {
+        $teks = trim($teks);
+        $kunci = mb_strtolower($teks);
+
+        $lokasi = Lokasi::all()->first(function (Lokasi $item) use ($kunci) {
+            return mb_strtolower($item->label()) === $kunci
+                || mb_strtolower((string) $item->nama_gedung) === $kunci;
+        });
+
+        if ($lokasi) {
+            return $lokasi->id_lokasi;
+        }
+
+        $baru = Lokasi::create([
+            'nama_gedung' => $teks,
+            'lantai_gedung' => '-',
+            'nama_ruangan' => '-',
+        ]);
+
+        return $baru->id_lokasi;
     }
 
     public function verifikasi(Pengaduan $pengaduan, Pengguna $admin): void

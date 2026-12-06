@@ -6,8 +6,8 @@ use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
-    public function test_root_redirects_to_dashboard(): void
+    public function test_root_redirects_to_lapor(): void
     {
-        $this->get('/')->assertRedirect(route('dashboard'));
+        $this->get('/')->assertRedirect(route('lapor.create'));
     }
 }

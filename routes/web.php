@@ -8,17 +8,22 @@ use App\Http\Controllers\Admin\PengaduanAdminController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PengaduanController;
+use App\Http\Controllers\PublicPengaduanController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\TugasController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => redirect()->route('dashboard'));
+Route::get('/', fn () => redirect()->route('lapor.create'));
+
+Route::get('/lapor', [PublicPengaduanController::class, 'create'])->name('lapor.create');
+Route::post('/lapor', [PublicPengaduanController::class, 'store'])->name('lapor.store');
+Route::get('/lapor/sukses/{nomorTiket}', [PublicPengaduanController::class, 'sukses'])->name('lapor.sukses');
+Route::get('/cek-pengaduan', [PublicPengaduanController::class, 'cekForm'])->name('lapor.cek');
+Route::post('/cek-pengaduan', [PublicPengaduanController::class, 'cekSubmit'])->name('lapor.cek.submit');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'create'])->name('login');
     Route::post('/login', [AuthController::class, 'store']);
-    Route::get('/register', [AuthController::class, 'createRegister'])->name('register');
-    Route::post('/register', [AuthController::class, 'storeRegister'])->name('register.store');
 });
 
 Route::middleware('auth')->group(function () {

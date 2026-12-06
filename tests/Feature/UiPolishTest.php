@@ -80,7 +80,7 @@ class UiPolishTest extends TestCase
         $this->assertStringContainsString('SILAFKA', $html);
         $this->assertStringNotContainsString('login-photo-tags', $html);
         $this->assertStringNotContainsString('# SiLafKa', $html);
-        $this->assertStringContainsString('Selamat Datang Kembali', $html);
+        $this->assertStringContainsString('Akses Admin & Petugas', $html);
         $this->assertStringContainsString('placeholder="admin@kampus.ac.id"', $html);
         $this->assertStringContainsString('Ingat saya', $html);
         $this->assertStringContainsString('Lupa kata sandi', $html);
@@ -89,8 +89,10 @@ class UiPolishTest extends TestCase
         $this->assertStringContainsString('data-password-toggle', $html);
         $this->assertStringNotContainsString('login-demo-btn', $html);
         $this->assertStringNotContainsString('data-demo-email', $html);
-        $this->assertStringContainsString('href="'.route('register').'"', $html);
-        $this->assertStringContainsString('Buat akun', $html);
+        $this->assertStringContainsString(route('lapor.create'), $html);
+        $this->assertStringContainsString('Lapor Kerusakan', $html);
+        $this->assertStringContainsString('Cek Status', $html);
+        $this->assertStringNotContainsString('Buat akun', $html);
         $this->assertSame(1, substr_count($html, '<form'));
 
         $css = file_get_contents(public_path('css/app.css'));
@@ -98,7 +100,7 @@ class UiPolishTest extends TestCase
         $this->assertStringContainsString('.login-split {', $css);
         $this->assertStringContainsString('.login-photo {', $css);
         $this->assertStringContainsString('grid-template-columns', $css);
-        $this->assertStringContainsString('#1e293b', $css);
+        $this->assertStringContainsString('#1E45FB', $css);
         $this->assertStringContainsString('.login-submit-spinner {', $css);
         $this->assertStringContainsString('.login-submit.is-loading .login-submit-spinner {', $css);
     }

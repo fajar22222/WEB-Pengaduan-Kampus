@@ -12,7 +12,7 @@ class AuthTest extends TestCase
 
     public function test_pengguna_bisa_login_dan_diarahkan_ke_dasbor(): void
     {
-        $u = Pengguna::factory()->create(['email' => 'a@kampus.test', 'password' => 'rahasia']);
+        $u = Pengguna::factory()->admin()->create(['email' => 'a@kampus.test', 'password' => 'rahasia']);
 
         $this->post('/login', ['email' => 'a@kampus.test', 'password' => 'rahasia'])
             ->assertRedirect(route('dashboard'));
