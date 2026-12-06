@@ -3,34 +3,26 @@
 @section('title', 'Lapor Kerusakan')
 
 @section('content')
-    <section class="lapor-hero">
-        <span class="lapor-hero-badge"><x-icon name="shield-check" /> Layanan Pelaporan Publik</span>
-        <h1 class="lapor-hero-title">Lapor Kerusakan Fasilitas</h1>
-        <p class="lapor-hero-sub">
-            Sampaikan kerusakan fasilitas kampus dengan cepat. Tidak perlu login — cukup isi identitas
-            dan detail kerusakan, lalu simpan nomor tiket untuk memantau status.
+    <div class="public-page-head">
+        <p class="eyebrow">Layanan Pelaporan Publik</p>
+        <h1 class="public-title">Lapor Kerusakan Fasilitas</h1>
+        <p class="public-sub">
+            Sampaikan kerusakan fasilitas kampus tanpa perlu login. Isi data diri dan detail kerusakan,
+            lalu simpan nomor tiket untuk memantau status laporan.
         </p>
-        <ul class="lapor-hero-points">
-            <li><x-icon name="check-circle" /> Tanpa login</li>
-            <li><x-icon name="check-circle" /> Nomor tiket otomatis</li>
-            <li><x-icon name="check-circle" /> Bisa cek status</li>
-        </ul>
-    </section>
+    </div>
 
-    <div class="lapor-card">
-        <form method="POST" action="{{ route('lapor.store') }}" class="lapor-form" data-lapor-form>
+    <div class="public-card">
+        <form method="POST" action="{{ route('lapor.store') }}" class="form-grid" data-lapor-form>
             @csrf
 
-            <section class="lapor-section">
-                <header class="lapor-section-head">
-                    <span class="lapor-step" aria-hidden="true">1</span>
-                    <div>
-                        <h2>Data Pelapor</h2>
-                        <p>Identitas ini dipakai untuk verifikasi dan pencarian status laporan.</p>
-                    </div>
-                </header>
+            <section class="form-section">
+                <div class="form-section-head">
+                    <h2>Data Pelapor</h2>
+                    <p>Identitas ini dipakai untuk verifikasi dan pencarian status laporan.</p>
+                </div>
 
-                <div class="lapor-grid lapor-grid--2">
+                <div class="form-row">
                     <div class="field">
                         <label for="nama">Nama Lengkap <span class="req" aria-hidden="true">*</span></label>
                         <input id="nama" name="nama" class="input" required maxlength="100"
@@ -48,7 +40,9 @@
                         </select>
                         @error('peran') <div class="error" role="alert">{{ $message }}</div> @enderror
                     </div>
+                </div>
 
+                <div class="form-row">
                     <div class="field">
                         <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
                         <input id="email" name="email" type="email" class="input" required maxlength="100"
@@ -69,16 +63,13 @@
                 </div>
             </section>
 
-            <section class="lapor-section">
-                <header class="lapor-section-head">
-                    <span class="lapor-step" aria-hidden="true">2</span>
-                    <div>
-                        <h2>Detail Kerusakan</h2>
-                        <p>Jelaskan lokasi dan kondisi kerusakan sejelas mungkin.</p>
-                    </div>
-                </header>
+            <section class="form-section">
+                <div class="form-section-head">
+                    <h2>Detail Kerusakan</h2>
+                    <p>Jelaskan lokasi dan kondisi kerusakan sejelas mungkin.</p>
+                </div>
 
-                <div class="lapor-grid lapor-grid--2">
+                <div class="form-row">
                     <div class="field">
                         <label for="lokasi">Lokasi / Alamat <span class="req" aria-hidden="true">*</span></label>
                         <input id="lokasi" name="lokasi" class="input" required maxlength="255"
@@ -106,27 +97,29 @@
                         </select>
                         @error('id_kategori') <div class="error" role="alert">{{ $message }}</div> @enderror
                     </div>
+                </div>
 
-                    <div class="field lapor-field--full">
-                        <label for="judul">Judul Pengaduan <span class="req" aria-hidden="true">*</span></label>
-                        <input id="judul" name="judul" class="input" required maxlength="150"
-                               value="{{ old('judul') }}" placeholder="Contoh: AC bocor di ruang kelas">
-                        @error('judul') <div class="error" role="alert">{{ $message }}</div> @enderror
-                    </div>
+                <div class="field">
+                    <label for="judul">Judul Pengaduan <span class="req" aria-hidden="true">*</span></label>
+                    <input id="judul" name="judul" class="input" required maxlength="150"
+                           value="{{ old('judul') }}" placeholder="Contoh: AC bocor di ruang kelas">
+                    @error('judul') <div class="error" role="alert">{{ $message }}</div> @enderror
+                </div>
 
-                    <div class="field lapor-field--full">
-                        <label for="deskripsi">Deskripsi Kerusakan <span class="req" aria-hidden="true">*</span></label>
-                        <textarea id="deskripsi" name="deskripsi" class="input" required maxlength="5000"
-                                  placeholder="Jelaskan kondisi kerusakan, sejak kapan, dan dampaknya.">{{ old('deskripsi') }}</textarea>
-                        <div class="hint">Maksimal 5000 karakter.</div>
-                        @error('deskripsi') <div class="error" role="alert">{{ $message }}</div> @enderror
-                    </div>
+                <div class="field">
+                    <label for="deskripsi">Deskripsi Kerusakan <span class="req" aria-hidden="true">*</span></label>
+                    <textarea id="deskripsi" name="deskripsi" class="input" required maxlength="5000"
+                              placeholder="Jelaskan kondisi kerusakan, sejak kapan, dan dampaknya.">{{ old('deskripsi') }}</textarea>
+                    <div class="hint">Maksimal 5000 karakter.</div>
+                    @error('deskripsi') <div class="error" role="alert">{{ $message }}</div> @enderror
                 </div>
             </section>
 
-            <footer class="lapor-submit">
-                <p class="lapor-submit-note"><x-icon name="lock" /> Data Anda hanya digunakan untuk verifikasi laporan.</p>
-                <div class="lapor-actions">
+            <div class="form-footer">
+                <p class="form-footer-note">
+                    <x-icon name="lock" /> Data Anda hanya digunakan untuk verifikasi laporan.
+                </p>
+                <div class="form-footer-actions">
                     <button class="btn btn--primary" type="submit" data-lapor-submit>
                         <x-icon name="plus" />
                         <span data-lapor-label>Kirim Pengaduan</span>
@@ -135,7 +128,7 @@
                         <x-icon name="history" /> Cek Status
                     </a>
                 </div>
-            </footer>
+            </div>
         </form>
     </div>
 @endsection
