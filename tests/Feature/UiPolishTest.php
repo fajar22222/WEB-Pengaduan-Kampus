@@ -89,9 +89,9 @@ class UiPolishTest extends TestCase
         $this->assertStringContainsString('data-password-toggle', $html);
         $this->assertStringNotContainsString('login-demo-btn', $html);
         $this->assertStringNotContainsString('data-demo-email', $html);
-        $this->assertStringContainsString(route('lapor.create'), $html);
-        $this->assertStringContainsString('Lapor Kerusakan', $html);
-        $this->assertStringContainsString('Cek Status', $html);
+        $this->assertStringNotContainsString('Pelapor tidak perlu login', $html);
+        $this->assertStringNotContainsString(route('lapor.create'), $html);
+        $this->assertStringNotContainsString('Cek Status', $html);
         $this->assertStringNotContainsString('Buat akun', $html);
         $this->assertSame(1, substr_count($html, '<form'));
 

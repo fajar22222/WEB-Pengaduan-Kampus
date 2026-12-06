@@ -9,14 +9,16 @@
 <body class="public-body">
 <div class="public-shell">
     <header class="public-topbar">
-        <a class="public-brand" href="{{ route('lapor.create') }}">
+        <a class="public-brand" href="{{ route('beranda') }}">
             <img class="public-brand-logo" src="{{ asset('images/logo-silafka.jpeg') }}" alt="Logo SILAFKA">
             <span class="public-brand-name">SILAFKA</span>
         </a>
         <nav class="public-nav">
-            <a class="public-nav-link {{ request()->routeIs('lapor.create') ? 'is-active' : '' }}" href="{{ route('lapor.create') }}">Lapor Kerusakan</a>
+            <a class="public-nav-link {{ request()->routeIs('beranda', 'lapor.create') ? 'is-active' : '' }}" href="{{ route('beranda') }}">Lapor Kerusakan</a>
             <a class="public-nav-link {{ request()->routeIs('lapor.cek*') ? 'is-active' : '' }}" href="{{ route('lapor.cek') }}">Cek Status</a>
-            <a class="public-nav-link public-nav-link--muted" href="{{ route('login') }}">Login Admin/Petugas</a>
+            <a class="public-login-btn" href="{{ route('login') }}">
+                <x-icon name="lock" /> Login Admin
+            </a>
         </nav>
     </header>
 

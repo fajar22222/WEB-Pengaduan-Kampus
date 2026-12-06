@@ -13,7 +13,7 @@ use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\TugasController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => redirect()->route('lapor.create'));
+Route::get('/', [PublicPengaduanController::class, 'create'])->name('beranda');
 
 Route::get('/lapor', [PublicPengaduanController::class, 'create'])->name('lapor.create');
 Route::post('/lapor', [PublicPengaduanController::class, 'store'])->name('lapor.store');

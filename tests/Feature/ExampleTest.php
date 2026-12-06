@@ -2,12 +2,18 @@
 
 namespace Tests\Feature;
 
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
-    public function test_root_redirects_to_lapor(): void
+    use RefreshDatabase;
+
+    public function test_root_menampilkan_form_pelaporan_publik(): void
     {
-        $this->get('/')->assertRedirect(route('lapor.create'));
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Lapor Kerusakan Fasilitas')
+            ->assertSee('Login Admin');
     }
 }

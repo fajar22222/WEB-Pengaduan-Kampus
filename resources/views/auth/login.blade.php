@@ -42,7 +42,7 @@
                                 <header class="login-head">
                     <p class="login-kicker">Akses Admin & Petugas</p>
                     <h2 id="login-title">Masuk ke SILAFKA</h2>
-                    <p>Halaman ini khusus admin dan petugas. Pelapor dapat mengirim laporan tanpa login.</p>
+                    <p>Halaman ini khusus admin dan petugas SILAFKA.</p>
                 </header>
 
                 <div class="alert alert--error login-alert" role="alert" aria-live="assertive"
@@ -107,15 +107,7 @@
                         <span data-submit-label>Masuk</span>
                     </button>
                 </form>
-
-                                <div class="login-switch">
-                    <p>Pelapor tidak perlu login.</p>
-                    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:8px">
-                        <a class="login-link login-link--strong" href="{{ route('lapor.create') }}">Lapor Kerusakan</a>
-                        <a class="login-link login-link--strong" href="{{ route('lapor.cek') }}">Cek Status</a>
-                    </div>
-                </div>
-            </div>
+</div>
         </section>
     </div>
 @endsection

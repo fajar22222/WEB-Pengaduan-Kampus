@@ -4,9 +4,9 @@
 
 @section('content')
     <div class="public-page-head">
-        <p class="eyebrow">Layanan Pelapor</p>
+        <p class="eyebrow">Pelaporan Mahasiswa & Dosen</p>
         <h1 class="public-title">Lapor Kerusakan Fasilitas</h1>
-        <p class="public-sub">Mahasiswa dan dosen dapat melaporkan kerusakan tanpa login. Isi data diri dan detail kerusakan dengan jelas.</p>
+        <p class="public-sub">Laporkan kerusakan fasilitas kampus tanpa perlu login. Isi data diri dan detail kerusakan dengan jelas.</p>
     </div>
 
     <div class="public-card">
@@ -21,7 +21,7 @@
                 </div>
                 <div class="field">
                     <label for="peran">Saya melapor sebagai</label>
-                    <select id="peran" name="peran" class="input" required>
+                    <select id="peran" name="peran" class="input" required data-peran-select>
                         <option value="">Pilih peran</option>
                         <option value="mahasiswa" @selected(old('peran') === 'mahasiswa')>Mahasiswa</option>
                         <option value="dosen" @selected(old('peran') === 'dosen')>Dosen</option>
@@ -38,8 +38,11 @@
                     @error('email') <div class="error" role="alert">{{ $message }}</div> @enderror
                 </div>
                 <div class="field">
-                    <label for="nomor_induk">NIM / NIDN (opsional)</label>
-                    <input id="nomor_induk" name="nomor_induk" class="input" maxlength="30" value="{{ old('nomor_induk') }}" placeholder="Contoh: 22012345">
+                    <label for="nomor_induk" data-identitas-label>Nomor Identitas (opsional)</label>
+                    <input id="nomor_induk" name="nomor_induk" class="input" maxlength="30"
+                           value="{{ old('nomor_induk') }}" placeholder="Contoh: 22012345"
+                           data-identitas-input aria-describedby="identitas-hint">
+                    <div id="identitas-hint" class="hint" data-identitas-hint>Pilih peran agar label nomor identitas menyesuaikan.</div>
                     @error('nomor_induk') <div class="error" role="alert">{{ $message }}</div> @enderror
                 </div>
             </div>

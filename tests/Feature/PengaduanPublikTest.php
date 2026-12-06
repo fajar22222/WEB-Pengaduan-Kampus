@@ -62,6 +62,23 @@ class PengaduanPublikTest extends TestCase
         $this->get('/lapor')->assertOk()->assertSee('Lapor Kerusakan');
     }
 
+    public function test_halaman_utama_menampilkan_form_pelaporan_tanpa_login(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Pelaporan Mahasiswa')
+            ->assertSee('Login Admin')
+            ->assertSee('Mahasiswa')
+            ->assertSee('Dosen');
+    }
+
+    public function test_area_admin_tetap_dilindungi_login(): void
+    {
+        $this->get('/admin/laporan')->assertRedirect('/login');
+        $this->get('/admin/pengaduan')->assertRedirect('/login');
+        $this->get('/admin/lokasi')->assertRedirect('/login');
+    }
+
     public function test_submit_publik_validasi_field_wajib(): void
     {
         $this->post('/lapor', [])->assertSessionHasErrors(['nama', 'email', 'peran', 'lokasi', 'id_kategori', 'judul', 'deskripsi']);
