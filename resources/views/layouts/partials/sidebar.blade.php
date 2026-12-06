@@ -11,7 +11,6 @@
             ['route' => 'admin.kategori.index', 'label' => 'Master Kategori', 'active' => 'admin.kategori.*', 'ikon' => 'tag'],
             ['route' => 'admin.pengguna.index', 'label' => 'Manajemen Akun', 'active' => 'admin.pengguna.*', 'ikon' => 'users'],
             ['route' => 'admin.laporan.index', 'label' => 'Laporan', 'active' => 'admin.laporan.*', 'ikon' => 'chart'],
-            ['route' => 'admin.audit.index', 'label' => 'Audit Log', 'active' => 'admin.audit.*', 'ikon' => 'history'],
         ];
         $jumlah = Pengaduan::where('status', 'Menunggu')->count();
     } elseif ($u->adalahPetugas()) {

@@ -14,7 +14,7 @@
         ? route('admin.pengaduan.index')
         : ($pengguna->adalahPelapor() ? route('pengaduan.index') : route('tugas.index'));
     $ruteAktivitas = $pengguna->adalahAdmin()
-        ? route('admin.audit.index')
+        ? route('dashboard')
         : ($pengguna->adalahPelapor() ? route('pengaduan.index') : route('tugas.index'));
 @endphp
 
