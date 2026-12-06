@@ -2328,7 +2328,12 @@ body {
 .public-sub { margin:0; color:#64748b; max-width:720px; }
 .public-card { background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:24px; box-shadow:0 8px 24px rgba(15,23,42,.04); }
 .public-card--narrow { max-width:720px; }
-.public-footer { padding:18px 28px; color:#64748b; font-size:13px; border-top:1px solid #e2e8f0; background:#fff; }
+.public-footer { padding:22px 28px; border-top:1px solid #e2e8f0; background:linear-gradient(180deg,#fff 0%,#f1f5f9 100%); }
+.public-footer-inner { display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; color:#64748b; font-size:13px; text-align:center; }
+.public-footer-brand { display:inline-flex; align-items:center; gap:8px; font-weight:800; letter-spacing:.05em; color:#334155; }
+.public-footer-logo { width:22px; height:22px; object-fit:contain; border-radius:6px; }
+.public-footer-divider { width:1px; height:14px; background:#cbd5e1; }
+.public-footer-text { color:#64748b; }
 .ticket-box { padding:18px; border:1px solid #bfdbfe; background:#eff6ff; border-radius:14px; text-align:center; }
 .ticket-label { font-size:12px; font-weight:700; color:#1d4ed8; text-transform:uppercase; letter-spacing:.08em; }
 .ticket-number { margin-top:8px; font-size:30px; font-weight:800; color:#1e3a8a; letter-spacing:.03em; }

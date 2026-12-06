@@ -36,7 +36,14 @@
     </main>
 
     <footer class="public-footer">
-        <span>© {{ date('Y') }} SILAFKA — Sistem Laporan Fasilitas Kampus</span>
+        <div class="public-footer-inner">
+            <span class="public-footer-brand">
+                <img src="{{ asset('images/logo-silafka.jpeg') }}" alt="" class="public-footer-logo">
+                SILAFKA
+            </span>
+            <span class="public-footer-divider" aria-hidden="true"></span>
+            <span class="public-footer-text">&copy; {{ date('Y') }} Sistem Laporan Fasilitas Kampus</span>
+        </div>
     </footer>
 </div>
 <script src="{{ asset('js/app.js') }}"></script>
