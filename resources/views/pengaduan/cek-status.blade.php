@@ -25,8 +25,8 @@
                 @error('email') <div class="error" role="alert">{{ $message }}</div> @enderror
             </div>
             <div class="form-actions">
-                <button class="btn" style="background:#1E45FB;border-color:#1E45FB;color:#fff" type="submit">Cek Status</button>
-                <a class="btn btn--ghost" href="{{ route('lapor.create') }}">Buat Laporan</a>
+                <button class="btn btn--primary" type="submit"><x-icon name="history" /> Cek Status</button>
+                <a class="btn btn--teal" href="{{ route('lapor.create') }}"><x-icon name="plus" /> Buat Laporan</a>
             </div>
         </form>
     </div>

@@ -31,8 +31,8 @@
         </dl>
 
         <div class="form-actions" style="margin-top:20px">
-            <a class="btn" style="background:#1E45FB;border-color:#1E45FB;color:#fff" href="{{ route('lapor.cek') }}">Cek Status Pengaduan</a>
-            <a class="btn btn--ghost" href="{{ route('lapor.create') }}">Buat Laporan Lain</a>
+            <a class="btn btn--primary" href="{{ route('lapor.cek') }}"><x-icon name="history" /> Cek Status Pengaduan</a>
+            <a class="btn btn--teal" href="{{ route('lapor.create') }}"><x-icon name="plus" /> Buat Laporan Lain</a>
         </div>
     </div>
 @endsection

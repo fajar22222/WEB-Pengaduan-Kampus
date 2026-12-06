@@ -93,8 +93,8 @@
             </div>
 
             <div class="form-actions">
-                <button class="btn" style="background:#1E45FB;border-color:#1E45FB;color:#fff" type="submit">Kirim Pengaduan</button>
-                <a class="btn btn--ghost" href="{{ route('lapor.cek') }}">Cek Status Pengaduan</a>
+                <button class="btn btn--primary" type="submit"><x-icon name="plus" /> Kirim Pengaduan</button>
+                <a class="btn btn--teal" href="{{ route('lapor.cek') }}"><x-icon name="history" /> Cek Status Pengaduan</a>
             </div>
         </form>
     </div>
